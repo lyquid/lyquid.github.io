@@ -1,0 +1,125 @@
+:root {
+  color-scheme: dark;
+  --ink: #101715;
+  --paper: #fbf1db;
+  --gold: #ebc483;
+  --faint: #bdc5bb;
+  --rule: #a9ae8e47;
+  --type: Georgia, 'Times New Roman', serif;
+  font: 16px/1.6 system-ui, sans-serif;
+  color: var(--paper);
+  background: var(--ink);
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p { margin: 0 }
+a { color: inherit; text-decoration: none }
+button,select { font: inherit; color: inherit; cursor: pointer; background: transparent; border: 1px solid var(--rule) }
+button:hover,a:hover { color: var(--gold) }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+.wrap { width: min(88%, 1440px); margin-inline: auto }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; min-height: clamp(530px, 71vh, 810px);
+}
+.vista,.hero:after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+.vista { left: auto; width: 77%; object-fit: cover; object-position: center 54%; z-index: -2 }
+.hero:after {
+  content: '';
+  background: linear-gradient(0deg,var(--ink),transparent 25%, transparent 76%, #08100dc7),
+    linear-gradient(90deg, #0b130f 7%, #0b130f 23%, #0b130fe8 30%, #0b130f77 45%, transparent 74%);
+}
+header,nav,.wordmark,.actions,.pager,.kicker,.heading,footer,form { display:flex; align-items:center }
+header,footer,form { justify-content:space-between }
+header { padding: 1.15rem 0; border-bottom: 1px solid var(--rule) }
+.wordmark { gap:.7rem; font: 1.18rem var(--type); text-transform: uppercase; letter-spacing: .16em }
+nav { gap: clamp(1.3rem,3vw,3rem); font-size:.94rem }
+.films span { color: var(--gold); padding-right:.3rem }
+.intro { margin-block: auto; padding: 4.5rem 0 }
+.kicker,small,.pager a,.number { text-transform: uppercase; letter-spacing: .19em; font-weight: 600; font-size:.72rem; color:var(--gold) }
+.kicker { gap: 1.15rem }
+i { display: block; position: relative; background:var(--gold); height:1px; width:3.3rem }
+i:after { content:''; width:6px; height:6px; background:var(--gold); position:absolute; right:0; transform:translateY(-42%) rotate(45deg) }
+h1,h2,h3 { font-family: var(--type); font-weight:400; line-height:1.04 }
+h1 { margin: .95rem 0 1.25rem -.045em; font-size:clamp(4.4rem,7.8vw,9rem); letter-spacing:-.055em; text-shadow:0 3px 25px #0c140e66 }
+p { color:var(--faint); max-width:67ch; text-wrap:pretty }
+.intro p { width:min(440px,44%); font-size:clamp(1rem,1.3vw,1.21rem); color:#eee9da; text-shadow:0 1px 5px #000 }
+.actions { margin-top:2rem; gap:1.8rem; font-size:.92rem; font-weight:600 }
+.primary,.watch { display:inline-flex; align-items:center; gap:.9rem }
+.primary { padding:.76rem 1.25rem; background:var(--gold); color:#191e15; border-radius:2px }
+.primary:hover { background:#ffdfaa; color:#111 }
+.primary span { font-size:1.12rem }
+.watch span { display:grid; place-items:center; width:2.55rem; height:2.55rem; font-size:.74rem; border:1px solid; border-radius:50%; padding-left:2px }
+.pager { justify-content:end; gap:.55rem; padding-bottom:1.65rem }
+.pager a { margin-right:1rem; text-shadow:0 1px 4px #000 }
+.pager button { border-radius:50%; width:44px; height:44px; font-size:1.25rem; background:#0b130f55; border-color:#f8ecd88a }
+.pager button:hover { border-color:var(--gold) }
+.heading { gap:2rem; margin-bottom:.8rem }
+.heading i { flex:1; background:var(--rule) }
+.heading i:after { right:50% }
+h2 { font-size:clamp(2.2rem,4vw,3.8rem); letter-spacing:-.035em }
+#collection { padding:3.2rem 0 5rem }
+#collection>p { max-width:90ch }
+.shelf { display:grid; grid-template-columns:repeat(6,1fr); gap:3rem 2rem; margin-top:2.1rem }
+.card { grid-column:span 2; display:block; min-width:0 }
+.card:nth-last-child(2):nth-child(3n+1),.card:last-child:nth-child(3n+2) {grid-column:span 3}
+.card:last-child:nth-child(3n+1) {grid-column: 2 / span 4}
+.frame { aspect-ratio:16/9; overflow:hidden; background:#192721; border:1px solid var(--rule); margin-bottom:1.15rem }
+.card img { display:block; width:100%; height:100%; object-fit:cover }
+.card:hover .frame { border-color:var(--gold) }
+.number { display:flex; align-items:center; gap:.9rem }
+.number:before { content:''; height:1px; width:2.5rem; background:var(--gold) }
+h3 { margin:.6rem 0 .75rem; font-size:clamp(1.75rem,2.4vw,2.7rem); letter-spacing:-.025em }
+h3 span { color:var(--gold); font:normal 1.35rem system-ui; float:right; margin-left:.3em }
+.card p { font-size:.98rem; max-width:52ch }
+#about { border-top:1px solid var(--rule); padding:4rem 0 5rem }
+#about h2 { margin:1rem 0 1.5rem }
+#about p { font:1.29rem/1.6 var(--type); margin-top:1rem }
+footer { border-top:1px solid var(--rule); padding:1.7rem 0; color:var(--faint); font-size:.85rem }
+dialog { width:min(94vw,144vh); padding:.75rem; background:var(--ink); border:1px solid var(--rule) }
+dialog::backdrop { background:#050b09e8 }
+form { gap:.6rem; margin-bottom:.7rem }
+select,form button { padding:.55rem .85rem; background:var(--ink); min-width:0; font-size:.96rem }
+form button { white-space:nowrap }
+video { display:block; width:100%; max-height:72vh; aspect-ratio:16/9 }
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+  .card img { transition:transform .55s }
+  .card:hover img { transform:scale(1.035) }
+}
+@media(max-width:1000px) {
+  .shelf { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1.3rem }
+  .shelf .card:nth-child(n) {grid-column:span 1}
+  .shelf .card:last-child:nth-child(odd) {grid-column:span 2}
+  .intro p { width: min(400px,55%) }
+}
+@media(max-width:740px) {
+  .wrap { width:90% }
+  header { padding:.9rem 0; border:none }
+  .wordmark { font-size:.95rem; gap:.4rem; letter-spacing:.12em }
+  .wordmark img { width:35px; height:35px }
+  nav { gap:1rem; font-size:.86rem }
+  nav a:first-child { display:none }
+  .hero { display:grid; grid-template-rows:auto clamp(185px,53vw,330px) auto }
+  .vista { width:100%; height:clamp(315px,86vw,475px); object-position:center }
+  .hero:after { background:linear-gradient(#050c09e0,transparent 23%,transparent 29%,var(--ink) clamp(315px,86vw,475px)) }
+  .pager { grid-row:2; align-self:end; padding:0 0 .65rem; gap:.4rem }
+  .pager a { margin-right:.4rem; color:var(--paper) }
+  .pager button { background:#0d1411ac }
+  .intro { padding:1rem 0 .9rem }
+  .intro p { width:100%; max-width:30rem }
+  .kicker { font-size:.63rem; gap:.7rem }
+  .kicker i { width:1.75rem }
+  h1 { font-size:clamp(3.35rem,14vw,5.4rem); margin:.5rem 0 .9rem }
+  .actions { margin-top:1.45rem; gap:1.1rem; font-size:.85rem; flex-wrap:wrap }
+  .primary { padding:.6rem .8rem; gap:.55rem }
+  .watch { gap:.45rem }
+  .heading { gap:.85rem }
+  .heading i:after { display:none }
+  small { font-size:.62rem; letter-spacing:.1em }
+  .shelf { display:block; margin-top:1.6rem }
+  .card { margin-bottom:2.5rem }
+  #collection { padding:2.6rem 0 .5rem }
+  #about { padding:2rem 0 }
+  #about p { font-size:1.12rem }
+  footer { font-size:.77rem }
+}
