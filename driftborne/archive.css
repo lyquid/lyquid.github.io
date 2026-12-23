@@ -124,3 +124,11 @@ dialog{background:#000;color:white;max-width:none;max-height:none;width:100%;hei
   .split i:after{width:34px;font:18px/34px Georgia,serif}
   #exhibitions{padding-top:46px}
 }
+
+
+.cloud-lab{border-block:1px solid var(--edge);margin:42px 0}
+.cloud-lab summary{cursor:pointer;color:var(--sky);font-size:clamp(18px,2vw,26px);padding:24px 0}
+#sky-pair .split,#cut-pair .split{aspect-ratio:16/9;max-height:78svh}
+#sky-pair img,#cut-pair img{height:100%}
+.plate[data-id^=cu_slice_] img{background:#020811}
+#sky-controls>div,#sky-controls>label{max-width:100%}

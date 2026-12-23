@@ -85,7 +85,7 @@ function evolution(t){
   seeds.push([id,name+' · '+id+' (survey)'])
   return `<div class="intro"><small>${link('observatory/'+t,'Observatory')} &nbsp; / &nbsp; Historical and experimental</small><h1>The evolution of worlds</h1>
     <p>Drag across the photograph. The camera, star, exposure and seed stay fixed. Genesis redraws the coast. Tempest changes the light inside the clouds.</p></div>`
-    +familyLinks('evolution',t,Object.keys(difficult))+
+    +action('cumulus/'+t,'Continue to Cumulus')+familyLinks('evolution',t,Object.keys(difficult))+
     `<div class="controls">${select('seed','World',Object.fromEntries(seeds),42)}<div id="view"></div>
     ${select('pair','Generations',{bc:'Genesis → Tempest',ab:'Original → Genesis',ac:'Original → Tempest'},'bc')}</div>
     <div id="comparison"></div><p class="fine">Original v26 is historical. Genesis v30 and Tempest are experimental. Select a caption to open the original capture. The additional survey seed uses reduced settings, with no drainage or starfield in Tempest.</p>
@@ -119,9 +119,71 @@ function lab(t){
     ${gallery([['survey_ocean','Ocean'],['survey_earth','Earth-like'],['survey_jungle','Jungle']])}
     <h2>Rendering time</h2></div>`
 }
+function cloudViews(e,t){
+  return t==='ocean'?e.clouds.poses:{...e.clouds.poses,storm:'Close pass',eye:'Above the low',oblique:'Across the low'}
+}
+function clouds(e,t) {
+  const {cuts, diagnostics, samples} = e.clouds
+  const poses = cloudViews(e,t)
+  const seeds = Object.fromEntries([42,0,12345].map(s=>[s,world(t,s).name+' · '+s]))
+  const photos = ['oblique','dusk','storm','weather','limb','disk'].map(k=>['cu_4k_'+t+'_42_'+k,poses[k]])
+  const detail = Object.entries(samples).flatMap(([k,name])=>[['cu_sample_'+k,name],['cu_slice_'+k,name+' · vertical section']])
+  return intro(e)+familyLinks('cumulus',t,Object.keys(difficult))+
+    `<div id="sky-controls" class="controls">${select('planet','World · seed',seeds,42)}
+    <div id="pose"></div><div id="before"></div><div id="after"></div></div>
+    <div id="sky-pair"></div><p class="fine">Drag to compare. Open either caption for the full image. The camera, star and exposure stay fixed. Original predates the new geography and circulation. Titan follows light through a volume. Cumulus is the version selected for the experimental game branch, pending review.</p>
+    <h2>Above the storm</h2><p>${world(t,42).name} · ${families[t][0]} · seed 42 · Cumulus in 4K</p>${gallery(photos)}
+    <h2>At cloud level</h2><p>Ocean · seed 42. Six details cut directly from the 4K photographs. Watch how one summit casts a shadow across the next.</p>
+    <div class="controls" id="cuts">${select('detail','Field of view',cuts,'wall')}
+    ${select('versions','Compare',{ce:'Tempest → Cumulus',cr:'Tempest → Titan',re:'Titan → Cumulus'},'ce')}</div>
+    <div id="cut-pair"></div>
+    <div class="duet">${movie(...e.video)}<div><small>One turn &nbsp; / &nbsp; Ocean</small>
+    <h2>The moving sky</h2><p>Watch the cloud banks drift across the islands. High ice moves separately from the denser clouds beneath it. The seed sets the geography and weather. All photographs come from Godot 4.8, without photographic textures.</p></div></div>
+    <details class="cloud-lab" id="laboratory"><summary>Cloud laboratory · rendering and performance</summary>
+    <h2>Titan</h2><p>Each ray passes through clouds that grow at different heights. A second ray traces a path towards the star. The towers above it can block the light. These four studies use longer calculations than the game can afford each frame.</p>
+    ${gallery(['storm','oblique','weather','dusk'].map(k=>['cu_ref_'+k,poses[k]+' · reference · 4K']))}
+    <h2>From the laboratory to orbit</h2><p>In the first comparison choose Ocean, seed 42, then the close pass or the oblique view to try every prototype. A and B shorten the rays. B also reduces the whole frame before enlarging it. C flattens the storm into a single surface. D restores depth but leaves bands on the slopes.</p>
+    <p>The selected version records thickness, height, exposure to open sky and a separate veil of ice. It rebuilds the cloud along the line of sight and checks for shadows as the light moves. The smallest edges still look softer than Titan’s.</p>
+    ${table(e.measurements)}<p class="fine">${e.notes}</p>
+    <h2>Profiles of a storm</h2><p>Ocean · seed 42. The first pair uses the planet’s weather. The next four isolate individual families. Each section cuts through the storm from the surface to the high ice, with height exaggerated.</p>
+    ${gallery(detail)}<h2>Following the light</h2>${gallery(diagnostics)}
+    </details><div class="end">${link('observatory/'+t,'Observatory')}${link('engineering/'+t,'Engineering Archives')}</div>`
+}
+function mountClouds(e,t) {
+  const {models} = e.clouds
+  const poses = cloudViews(e,t)
+  function update(reset=false) {
+    const seed = $('#planet').value
+    if(reset) {
+      const angles = seed==='42'?poses:{weather:poses.weather,disk:poses.disk}
+      $('#pose').innerHTML = select('sky-angle','View',angles,Object.keys(angles)[0])
+    }
+    const key = t+'_'+seed+'_'+$('#sky-angle').value
+    const id = m => seed!=='42' && ['a','b','c'].includes(m) ? m+'_'+key : 'cu_'+key+'_'+m
+    const available = Object.fromEntries(Object.entries(models).filter(([m])=>data.plates[id(m)]))
+    const left = $('#left-sky')?.value, right = $('#right-sky')?.value
+    const a = available[left]?left:'c', b = available[right]?right:'e'
+    if($('#left-sky')?.options.length!==Object.keys(available).length) {
+      $('#before').innerHTML = select('left-sky','Left',available,a)
+      $('#after').innerHTML = select('right-sky','Right',available,b)
+    }
+    $('#sky-pair').innerHTML = compare([id(a),id(b),models[a],models[b]])
+  }
+  $('#sky-controls').onchange = ev=>update(ev.target.id==='planet')
+  update(true)
+  function crop() {
+    const [a,b] = $('#versions').value
+    const stem = 'cu_'+$('#detail').value+'_'
+    $('#cut-pair').innerHTML = compare([stem+a,stem+b,models[a],models[b]])
+  }
+  $('#cuts').onchange = crop
+  crop()
+}
 function room(e,t){
+  if(e.clouds) return clouds(e,t)
   const c = e.comparisons
-  return intro(e)+(e.id==='observatory'?planets(t):'')+(e.id==='engineering'?lab(t):'')+
+  const feature = ['observatory','engineering'].includes(e.id)?action('cumulus/'+(t in difficult?t:'ocean'),'Cumulus · Inside the eyewall'):''
+  return intro(e)+feature+(e.id==='observatory'?planets(t):'')+(e.id==='engineering'?lab(t):'')+
     (c?`<div class="controls">${select('study','Comparison',c.map(v=>v[2]+' → '+v[3]),0)}</div><div id="studyview">${compare(c[0])}</div>`:'')+
     (e.video?movie(...e.video):'')+(e.photos?gallery(e.photos):'')+
     (e.measurements?table(e.measurements):'')+
@@ -144,6 +206,7 @@ function render(){
     refresh(t,true)
     $('.controls').onchange = ev=>refresh(t,ev.target.id==='seed')
   }
+  if(e?.clouds) mountClouds(e,t)
   if(e?.comparisons) $('#study').onchange = ev=>$('#studyview').innerHTML=compare(e.comparisons[ev.target.value])
   main.focus({preventScroll:true})
   if(page==='exhibitions') $('#exhibitions').scrollIntoView()
