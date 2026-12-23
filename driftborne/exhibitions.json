@@ -1,5 +1,5 @@
 [
- {"id":"observatory","title":"The Planetary Observatory","operation":"Genesis · Tempest · Cumulus","status":"Experimental","cover":"ocean_42_weather","description":"Thirty-two worlds in eight families. Follow a storm from the sunlit ocean into the long shadow of night."},
+ {"id":"observatory","title":"The Planetary Observatory","operation":"Genesis · Tempest · Cumulus · Zenith","status":"Experimental","cover":"ocean_42_weather","description":"Thirty-two worlds in eight families. Follow a storm from the sunlit ocean into the long shadow of night."},
  {
   "id": "cumulus",
   "title": "Inside the eyewall",
@@ -125,6 +125,135 @@
   ],
   "notes": "Milliseconds on an RTX 4070, Godot 4.8 Forward+. Median of six orbital medians across the three wet families. The close pass uses three medians. Each case used 36 warm-up frames and 120 measured frames. ¹ Earlier Tempest run on the same machine. In a separate station run with the sky at native 1440p, the complete frame took 3.70 ms at the median and 4.73 ms at the 95th percentile. The sky used 2.70 ms of GPU time."
  },
+ {
+  "id": "zenith",
+  "title": "Two skies, one storm",
+  "operation": "Operation Zenith",
+  "status": "Experimental",
+  "cover": "zen_ocean_storm_high",
+  "description": "Above Esheshesh Trench, the same spiral fills both skies. Slide across the eye to see how sunlight separates the towers along its rim. Medium uses layers of cloud. High follows the light through their depth.",
+  "comparisons": [
+   [
+    "zen_ocean_storm_medium",
+    "zen_ocean_storm_high",
+    "Tempest · Medium",
+    "Cumulus · High"
+   ],
+   [
+    "zen_ocean_oblique_medium",
+    "zen_ocean_oblique_high",
+    "Across the eye · Medium",
+    "Across the eye · High"
+   ],
+   [
+    "zen_ocean_disk_medium",
+    "zen_ocean_disk_high",
+    "Ocean · Medium",
+    "Ocean · High"
+   ],
+   [
+    "zen_earth_disk_medium",
+    "zen_earth_disk_high",
+    "Earth-like · Medium",
+    "Earth-like · High"
+   ],
+   [
+    "zen_jungle_weather_medium",
+    "zen_jungle_weather_high",
+    "Jungle · Medium",
+    "Jungle · High"
+   ],
+   [
+    "zen_station_medium",
+    "zen_station_high",
+    "Station · Medium",
+    "Station · High"
+   ],
+   [
+    "zen_cut_disk_before",
+    "zen_cut_disk_high",
+    "Distant bands · Cumulus",
+    "Distant bands · Zenith"
+   ],
+   [
+    "zen_cut_storm_before",
+    "zen_cut_storm_high",
+    "Eyewall · Cumulus",
+    "Eyewall · Zenith"
+   ],
+   [
+    "zen_cut_oblique_before",
+    "zen_cut_oblique_high",
+    "Low angle · Cumulus",
+    "Low angle · Zenith"
+   ]
+  ],
+  "photos": [
+   [
+    "zen_ocean_disk_high",
+    "Esheshesh Trench · Ocean 42"
+   ],
+   [
+    "zen_ocean_oblique_high",
+    "The far wall of the eye"
+   ],
+   [
+    "zen_ocean_storm_high",
+    "The spiral from above"
+   ],
+   [
+    "zen_jungle_weather_high",
+    "New Aperture · Jungle 42"
+   ],
+   [
+    "zen_earth_disk_high",
+    "New Aperture · Earth-like 42"
+   ],
+   [
+    "zen_station_high",
+    "From the station · Ocean 42"
+   ],
+   [
+    "zen_lights",
+    "Emergency lighting · Medium station"
+   ],
+   [
+    "zen_breach",
+    "Hull breach · Massive station"
+   ]
+  ],
+  "measurements": [
+   [
+    "Background GPU",
+    "1080p",
+    "1440p",
+    "Close · 1440p"
+   ],
+   [
+    "Medium · Tempest",
+    "0.667 ms",
+    "1.048 ms",
+    "1.943 ms"
+   ],
+   [
+    "High · Cumulus",
+    "1.111 ms",
+    "2.037 ms",
+    "5.216 ms"
+   ]
+  ],
+  "notes": "Godot 4.8 Forward+ on an RTX 4070. Each orbital figure is the median across two views of three seed-42 worlds. The close pass takes one view per world. Zenith filters distant cloud detail and takes smaller steps through nearby towers at low angles. The last three comparisons show native crops from matched 4K photographs. On a massive station with a hull breach, High at 1440p took 6.84 ms per frame at the median and 13.44 ms at the 99th percentile. The slowest frame took 46.88 ms.",
+  "links": [
+   [
+    "Explore the cloud laboratory",
+    "https://lyquid.github.io/driftborne/#cumulus"
+   ],
+   [
+    "Return to the Observatory",
+    "https://lyquid.github.io/driftborne/#observatory"
+   ]
+  ]
+ },
  {"id":"architecture","title":"Station Architecture","operation":"Daedalus","status":"Integrated","cover":"tiny-overview","description":"A crew needs a route from the airlock to the workshop. Follow the corridors as the generator fits rooms, junctions and machinery around that simple journey.",
  "comparisons":[["before-overview","after-overview","Earlier layout","Daedalus"]],
  "photos":[["tiny-overview","A compact outpost"],["large-overview","Long connections"],["massive-overview","The expanded station"],["after-crew","Crew quarters"],["av-bay-orientations","Building along the hull"],["detail-after","Deck materials in close-up"]],
@@ -143,7 +272,7 @@
  "comparisons":[["light-breach","light-restored","Hull breach","Recovered"]],
  "photos":[["av-eclipse","Eclipse"],["av-door-locked","Sealed passage"],["av-emergency","Emergency power"],["av-breach","Hull damage"],["light-oxygen","Oxygen display"],["welding","Repair work"]],
  "history":[["impact","Impact study"],["debris","Debris study"]]},
- {"id":"engineering","title":"The Engineering Archives","operation":"Cloud laboratory · Tempest and Cumulus","status":"Experimental","cover":"earth_42_coast","description":"Take a storm apart, layer by layer. Compare five ways to render a cloud and inspect the cost of each one.",
+ {"id":"engineering","title":"The Engineering Archives","operation":"Cloud laboratory · Tempest, Cumulus and Zenith","status":"Experimental","cover":"earth_42_coast","description":"Take a storm apart, layer by layer. Compare five ways to render a cloud and inspect the cost of each one.",
  "measurements":[["Background GPU","1080p","1440p","Near · 1440p"],["Original · historical","0.787","1.285","—"],["Genesis","0.623","1.002","1.823"],["Tempest","0.655","1.052","1.940"],["A · hybrid","0.656","1.052","1.936"],["B · optical columns","0.632","1.050","1.935"],["C · volume","1.061","1.764","3.844"],["D · occupancy","1.040","1.724","3.712"],["E · selective","0.734","1.210","2.367"]],
  "notes":"Milliseconds on an RTX 4070 in Godot 4.8 Forward+. Each figure is the median of case medians over 120 measured frames per case after 36 warm-up frames. Two orbital positions and three wet families at seed 42. The close pass adds one position per family. The original measurements come from an earlier run. A–E use a separate research shader."}
 ]

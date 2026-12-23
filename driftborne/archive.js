@@ -182,7 +182,7 @@ function mountClouds(e,t) {
 function room(e,t){
   if(e.clouds) return clouds(e,t)
   const c = e.comparisons
-  const feature = ['observatory','engineering'].includes(e.id)?action('cumulus/'+(t in difficult?t:'ocean'),'Cumulus · Inside the eyewall'):''
+  const feature = ['observatory','engineering'].includes(e.id)?action('cumulus/'+(t in difficult?t:'ocean'),'Cumulus · Inside the eyewall')+action('zenith','Zenith · Two skies, one storm'):''
   return intro(e)+feature+(e.id==='observatory'?planets(t):'')+(e.id==='engineering'?lab(t):'')+
     (c?`<div class="controls">${select('study','Comparison',c.map(v=>v[2]+' → '+v[3]),0)}</div><div id="studyview">${compare(c[0])}</div>`:'')+
     (e.video?movie(...e.video):'')+(e.photos?gallery(e.photos):'')+
