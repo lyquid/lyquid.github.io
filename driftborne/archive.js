@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s)
+const edition = new URL(import.meta.url).search
 const [data, exhibits] = await Promise.all(['collection', 'exhibitions'].map(async name => {
-  const request = await fetch(name+'.json')
+  const request = await fetch(name+'.json'+edition)
   if (!request.ok) throw Error(name)
   return request.json()
 })).catch(error => {
