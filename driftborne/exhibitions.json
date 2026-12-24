@@ -938,7 +938,7 @@
    "id": "horizon",
    "title": "Beyond the Horizon",
    "operation": "Operation Odyssey · Chapter VII",
-   "status": "Experimental",
+   "status": "Integrated",
    "cover": "horizon_launch",
    "description": "A crew has enough electronics to protect a probe. Which fitting will bring it back? Follow Weyland Law-7 from the first chart of a debris field to the instant the docking collar closes.",
    "comparisons": [
@@ -1107,6 +1107,248 @@
      [
        "The Reach of Daedalus",
        "https://lyquid.github.io/driftborne/#reach"
+     ]
+   ]
+ },
+ {
+   "id": "voyage",
+   "title": "The Long Voyage",
+   "operation": "Operation Odyssey · Chapter VIII",
+   "status": "Experimental",
+   "cover": "voyage_first",
+   "description": "The first probe returns with four pieces of electronics. Eight days later, the station still has food. Follow Aelinor, Zion and Beckett through the decisions that separate a full cargo bay from a crew that can reach it.",
+   "comparisons": [
+     [
+       "voyage_lost",
+       "voyage_rebuilt",
+       "Bay I rebuilding",
+       "Replacement ready"
+     ],
+     [
+       "voyage_estimate",
+       "voyage_report",
+       "Before the survey",
+       "After docking"
+     ],
+     [
+       "voyage_opening",
+       "voyage_station",
+       "First shift",
+       "Four days later"
+     ],
+     [
+       "pf_planner",
+       "od_planner",
+       "Pathfinder · classes",
+       "Genesis · contacts"
+     ],
+     [
+       "ws_approach",
+       "ws_near",
+       "37 minutes left",
+       "19 minutes left"
+     ],
+     [
+       "gr_signal",
+       "gr_report2",
+       "Varga Arc",
+       "After two trips"
+     ],
+     [
+       "dd_locked",
+       "dd_partial",
+       "Standard bay",
+       "Vector Drive fitted"
+     ],
+     [
+       "fire_relay",
+       "fire_report",
+       "Remote reading",
+       "Survey report"
+     ],
+     [
+       "oracle_irrelevant",
+       "oracle_flux_liner",
+       "Impact Mesh",
+       "Flux Liner"
+     ],
+     [
+       "horizon_old_probe",
+       "horizon_probe",
+       "Earlier hull",
+       "Visible protection"
+     ]
+   ],
+   "photos": [
+     [
+       "voyage_opening",
+       "Three people, a single bay and no scrap electronics. Aelinor Nakayama, Zion Wright and Beckett Douglas begin their first shift."
+     ],
+     [
+       "voyage_compare",
+       "Morrow Arc is closer. The crew chooses Ishida’s Promise for a chance at the electronics they need."
+     ],
+     [
+       "voyage_first",
+       "The pilot reaches the console. The first craft clears the launch tube."
+     ],
+     [
+       "voyage_cargo",
+       "The first expedition brought back four pieces of scrap electronics. Two more flights have already delivered material."
+     ],
+     [
+       "voyage_industry",
+       "The crew turns salvage into parts for a second launch station."
+     ],
+     [
+       "voyage_lost",
+       "Flight eight was carrying eleven units of metal. A docking accident takes the entire load and the probe."
+     ],
+     [
+       "voyage_rebuilt",
+       "The bay rebuilds a standard craft in five simulation seconds. The lost cargo stays lost."
+     ],
+     [
+       "voyage_pair",
+       "Two bays now share the same three workers. Every pilot called to the console leaves another job waiting."
+     ],
+     [
+       "voyage_cost",
+       "The crew can make a Spectrometer. For now the second bay has none to install."
+     ],
+     [
+       "voyage_installer",
+       "The new instrument travels to Bay II in a worker’s hands."
+     ],
+     [
+       "voyage_specialist",
+       "The second probe carries a Spectrometer. The first bay can keep bringing in salvage."
+     ],
+     [
+       "voyage_report",
+       "The first survey comes home. The crew can now assess how badly the ice has fractured."
+     ],
+     [
+       "voyage_readout",
+       "A survey gives the crew a reading of the materials left in the ice. It delivers no ordinary cargo."
+     ],
+     [
+       "voyage_record",
+       "Another docking failure enters the archive. One craft is away while the other bay rebuilds."
+     ],
+     [
+       "voyage_horizon",
+       "The film ends on the first day. The simulation continues."
+     ],
+     [
+       "voyage_late",
+       "Four days in, one probe is ready and the other is away. There are 332 rations aboard."
+     ],
+     [
+       "voyage_station",
+       "Emergency lights mark the damage. Two people will die from oxygen deprivation just over an hour into the next station day."
+     ],
+     [
+       "voyage_decline",
+       "The final death came from hunger after 8.95 days, with 326 rations aboard and 65 open breaches. The last line adds up time spent critically hungry with food present."
+     ],
+     [
+       "voyage_power",
+       "The station kept generating energy. Metal deliveries stopped after 340 launches."
+     ],
+     [
+       "voyage_growth",
+       "The first five milestones come from the film crew’s voyage. Three other stations show what changed when crews could store meals and clear a blocked fabricator."
+     ],
+     [
+       "voyage_fleet",
+       "A separate comparison starts with the equipment already installed. An inexpensive probe kept its crew alive for 30 days. The survey fleet recovered little cargo. After losing its instrument, a replacement could bring back supplies."
+     ],
+     [
+       "voyage_gaps",
+       "Across 21 stations, a material could disappear from the sky while the crew still had plenty on board. The bars separate those two experiences."
+     ]
+   ],
+   "history": [
+     [
+       "od_inner",
+       "Genesis gave each contact a name and a distance. Phaethon Rifts costs 18 Wh to reach."
+     ],
+     [
+       "ws_closing",
+       "Wandering Stars put a deadline on the journey to Leclerc Arc."
+     ],
+     [
+       "gr_report2",
+       "Gold Rush made the next haul depend on what the last crew took."
+     ],
+     [
+       "dd_ready",
+       "Daedalus let a pilot reach farther by pairing a drive with a stronger link."
+     ],
+     [
+       "fire_report",
+       "Prometheus gave a survey crew something worth bringing back even with an empty hold."
+     ],
+     [
+       "oracle_flux_liner",
+       "Oracle separates the danger of a crossing from the risk of docking."
+     ],
+     [
+       "horizon_probe",
+       "Horizon put the fitted protection on the hull where the crew could see it."
+     ]
+   ],
+   "video": [
+     "voyage_demo",
+     "voyage_first",
+     "One crew and two bays · 2 min 57 s of native gameplay · 1× to 15× with pauses for reading · silent"
+   ],
+   "measurements": [
+     [
+       "Same station",
+       "First shift",
+       "End of voyage"
+     ],
+     [
+       "People alive",
+       "3",
+       "0"
+     ],
+     [
+       "Operational and rebuilding bays",
+       "1",
+       "2"
+     ],
+     [
+       "Food rations",
+       "20",
+       "326"
+     ],
+     [
+       "Launches",
+       "0",
+       "340"
+     ],
+     [
+       "Open breaches",
+       "0",
+       "65"
+     ]
+   ],
+   "notes": "The film follows one ordinary start with orders issued by a test commander. It uses no donated equipment. The first three comparisons follow that station. The rest revisit earlier chapters. The charts use complete simulations with physical crew, manufacturing, finite salvage and repairs. A crew that lost everyone stops contributing observations at that point. A successful 30-day trial cannot predict unlimited survival.",
+   "links": [
+     [
+       "Beyond the Horizon",
+       "https://lyquid.github.io/driftborne/#horizon"
+     ],
+     [
+       "The Judgment of Oracle",
+       "https://lyquid.github.io/driftborne/#oracle"
+     ],
+     [
+       "Two fields beyond the hull",
+       "https://lyquid.github.io/driftborne/#odyssey"
      ]
    ]
  },
