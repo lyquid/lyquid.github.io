@@ -254,7 +254,7 @@
    ]
   ]
  },
- {"id":"pathfinder","title":"Mission Control","operation":"Operation Pathfinder","status":"Experimental","cover":"pf_plan_many",
+ {"id":"pathfinder","title":"Mission Control","operation":"Operation Pathfinder","status":"Integrated","cover":"pf_plan_many",
   "description":"A probe leaves the hull for an asteroid field. Follow the pilot to the console, watch the salvage run and see how a power shortage affects the fleet. The fleet slides left to keep the selected mission in the center.",
   "comparisons":[
    ["pf_legacy_fleet","pf_one","Single station","Fleet overview"],
@@ -278,6 +278,25 @@
   "measurements":[["View","Median frame (ms)","Median GPU (ms)"],["Closed","1.720","0.098"],["Fleet","1.752","0.126"],["Planner","1.775","0.149"],["Outbound","1.017","0.141"],["21 bays","1.025","0.134"],["Rapid switching","1.084","0.155"]],
   "notes":"Godot 4.8, RTX 4070, 2560 × 1440. Each view was sampled over 360 frames after 60 warm-up frames. GPU timings cover the main viewport. The first three views share a daylight scene. The remaining views were captured later in orbit. Loss and grid depletion were staged in a test station.",
   "links":[["Machines of Survival","https://lyquid.github.io/driftborne/#machines"],["Godot · Interface animation","https://docs.godotengine.org/en/4.8/classes/class_tween.html"]]
+ },
+ {"id":"odyssey","title":"Two fields beyond the hull","operation":"Operation Odyssey · Chapter I — Genesis","status":"Experimental","cover":"od_outer",
+  "description":"Both probes are bound for asteroid fields. Phaethon Rifts is close, with a faint salvage signal. Leclerc Arc costs five more watt-hours to reach. Follow the crews from the first orders to the damage report.",
+  "comparisons":[
+   ["pf_brief","od_brief","Pathfinder · one asteroid field","Genesis · two named routes"],
+   ["pf_planner","od_planner","Six destination classes","Twelve individual contacts"]
+  ],
+  "video":["od_demo","od_outer","Two orders from the same paused station. Watch the clock run at 10× while the pilots walk and the first probe leaves. It returns to 1× for the second departure. Silent, 27 seconds at 30 fps."],
+  "photos":[
+   ["od_inner","Bay I selects Phaethon Rifts. The short flight costs 18 Wh."],
+   ["od_outer","Bay II considers Leclerc Arc while Bay I awaits a pilot. The stronger signal comes with a longer flight and a 23 Wh launch."],
+   ["od_outbound","Parallax reports damage on the homeward leg from Leclerc Arc. Quantum-8628 has just set out for Phaethon Rifts."],
+   ["od_resumed","The same instant after restoring the station. Both names and flight directions survive the interruption."],
+   ["od_archive_1","The second bay records a damaged return from Leclerc Arc. Both probes have recharged."],
+   ["od_tail_120","A stress test with 120 destinations. The final row selects an ice body at the bottom of the list."]
+  ],
+  "measurements":[["Destination list","Closed (ms)","Planner (ms)","Selection (ms)"],["Pathfinder · 6","1.720","1.775","—"],["Genesis · 12","1.799","1.910","1.859"],["Genesis · 120","1.821","1.928","1.874"]],
+  "notes":"Godot 4.8 on an RTX 4070 at 2560 × 1440. Each figure is the median frame interval over 360 frames after 60 warm-up frames. Selection changed every sixth frame. The camera and daylight match across planner comparisons. The two-bay flight uses a different station with an extra test bay. Across 1,000 simulated stations, all 12,000 contacts had distinct names within their own station.",
+  "links":[["Mission Control","https://lyquid.github.io/driftborne/#pathfinder"],["The Planetary Observatory","https://lyquid.github.io/driftborne/#observatory"]]
  },
  {"id":"architecture","title":"Station Architecture","operation":"Daedalus","status":"Integrated","cover":"tiny-overview","description":"A crew needs a route from the airlock to the workshop. Follow the corridors as the generator fits rooms, junctions and machinery around that simple journey.",
  "comparisons":[["before-overview","after-overview","Earlier layout","Daedalus"]],
