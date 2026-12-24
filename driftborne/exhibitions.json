@@ -324,7 +324,7 @@
    "id": "gold",
    "title": "The last haul from Varga Arc",
    "operation": "Operation Odyssey · Chapter III — Gold Rush",
-   "status": "Experimental",
+   "status": "Integrated",
    "cover": "gr_shared",
    "description": "The first probe brings home six pieces of composite. After a second trip, two crews race for the same scrap metal. Their probes finish less than a second apart. By the time the last shipment lands, the field has nothing left to give.",
    "comparisons": [
@@ -449,6 +449,158 @@
      [
        "Genesis",
        "https://lyquid.github.io/driftborne/#odyssey"
+     ],
+     [
+       "Mission Control",
+       "https://lyquid.github.io/driftborne/#pathfinder"
+     ]
+   ]
+ },
+ {
+   "id": "reach",
+   "title": "The Reach of Daedalus",
+   "operation": "Operation Odyssey · Chapter IV — Daedalus",
+   "status": "Experimental",
+   "cover": "dd_deep_array_fit",
+   "description": "Eir’s Pearl lies beyond the reach of Bay I. A wreck near home supplies the electronics for a new antenna. Two crew members take turns at the launch tube, fitting the machines that will get Weyland Law-7 there and back.",
+   "comparisons": [
+     [
+       "dd_locked",
+       "dd_partial",
+       "Standard probe and bay",
+       "Vector Drive fitted"
+     ],
+     [
+       "dd_partial",
+       "dd_ready",
+       "Link still too short",
+       "Deep Array online"
+     ],
+     [
+       "dd_ready",
+       "dd_replacement",
+       "Weyland Law-7",
+       "Standard replacement"
+     ]
+   ],
+   "video": [
+     "dd_demo",
+     "dd_deep_array",
+     "From the first sighting to the return cargo. Watch the two requirement lights change as the crew work on the probe and the launch station. Native gameplay at 10× with pauses, silent, 72 seconds."
+   ],
+   "photos": [
+     [
+       "dd_locked",
+       "Bay I has a range of 30. Both requirements for Eir’s Pearl appear in amber."
+     ],
+     [
+       "dd_source",
+       "Crossing to Calais, a derelict hulk, is close enough for a standard expedition."
+     ],
+     [
+       "dd_salvagedocked",
+       "The pilot brings back six pieces of scrap electronics. One goes into the new antenna."
+     ],
+     [
+       "dd_vector_drive",
+       "The left column lists equipment carried by the probe. A drive extends its range to 56, but the station can still support only 30."
+     ],
+     [
+       "dd_vector_drive_build",
+       "The Fabricator processes four pieces of scrap metal and one of composite. The fitting order holds the bay."
+     ],
+     [
+       "dd_vector_drive_carry",
+       "Natasha Pierce collects the finished drive at the Fabricator."
+     ],
+     [
+       "dd_vector_drive_fit",
+       "Natasha fits the drive at the launch tube. The task list and crew panel show the work in progress."
+     ],
+     [
+       "dd_partial",
+       "The first requirement is green. Launch still depends on a stronger link to the station."
+     ],
+     [
+       "dd_deep_array",
+       "The right column lists equipment that stays on the station. With a Deep Array the supported range reaches 56."
+     ],
+     [
+       "dd_deep_array_build",
+       "A second job takes 24 seconds of machine time and one of the recovered electronic parts."
+     ],
+     [
+       "dd_deep_array_fit",
+       "Phoebe Soprano installs the array at Bay I."
+     ],
+     [
+       "dd_ready",
+       "Both requirements are met. The approaching ice body still lies outside standard range."
+     ],
+     [
+       "dd_remotegathering",
+       "Weyland Law-7 gathers material at Eir’s Pearl. Its outbound flight took just under 27 simulation seconds."
+     ],
+     [
+       "dd_remotedocked",
+       "Eight units of organic matter reach the station. The crew can now see what the ice body yielded."
+     ],
+     [
+       "dd_damaged",
+       "On a later expedition to Martyrs of Eden the probe suffers damage. The commander chooses to abandon it."
+     ],
+     [
+       "dd_loss",
+       "The drive is gone. The empty bay begins building a standard replacement."
+     ],
+     [
+       "dd_replacement",
+       "Ash Tomb inherits the station link. The probe needs its own drive to repeat the expedition."
+     ],
+     [
+       "dd_cargo_cradle",
+       "A Cargo Cradle would make room for 96 units instead of 60. The preview shows that more cargo space still leaves the probe short of range."
+     ]
+   ],
+   "measurements": [
+     [
+       "Observation",
+       "Result"
+     ],
+     [
+       "Cost of the two upgrades",
+       "7 metal, 1 composite, 1 electronics"
+     ],
+     [
+       "From first launch order to both fittings",
+       "91 station minutes"
+     ],
+     [
+       "Supported range",
+       "30 to 56"
+     ],
+     [
+       "Accessible contacts at 1,000 starts",
+       "10,616 of 12,000"
+     ],
+     [
+       "Expeditions benefiting from the larger hold",
+       "875 of 12,000 delivered more"
+     ],
+     [
+       "Standard fleet yield",
+       "30.19 units per station hour"
+     ],
+     [
+       "Combined upgrades",
+       "33.88 units per station hour"
+     ]
+   ],
+   "notes": "One physical station supplies the photographs and film. The yield comparison uses the same 100 starting worlds for 30 days per configuration. An ideal single bay has power, storage and replacement hardware on demand. The figures measure opportunity. Real crews must also repair the hull and pay for lost equipment.",
+   "links": [
+     [
+       "The last haul from Varga Arc",
+       "https://lyquid.github.io/driftborne/#gold"
      ],
      [
        "Mission Control",
