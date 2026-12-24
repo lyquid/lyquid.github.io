@@ -806,7 +806,7 @@
    "id": "oracle",
    "title": "The Judgment of Oracle",
    "operation": "Operation Odyssey · Chapter VI",
-   "status": "Experimental",
+   "status": "Integrated",
    "cover": "oracle_launch7290",
    "description": "A probe is about to leave for Martyrs of Eden. A survey has identified severe radiation. The crew has enough composite for one Flux Liner. How much danger will that remove, and how much will remain when the probe comes home?",
    "comparisons": [
@@ -924,6 +924,182 @@
    ],
    "notes": "The commander sees ranges. The table holds the weather fixed at the first survey return and compares the underlying probabilities, including docking. Equipment trials repeat each flight 200,000 times. The economic study follows one ideal bay on 100 worlds over 30 days per policy. It counts metal, composite, electronics, water and organic matter equally. The full fleet used 40,530 composite on replacements and brought back 38,572. Real stations also need power, storage and workers.",
    "links": [
+     [
+       "The Fire of Prometheus",
+       "https://lyquid.github.io/driftborne/#fire"
+     ],
+     [
+       "The Reach of Daedalus",
+       "https://lyquid.github.io/driftborne/#reach"
+     ]
+   ]
+ },
+ {
+   "id": "horizon",
+   "title": "Beyond the Horizon",
+   "operation": "Operation Odyssey · Chapter VII",
+   "status": "Experimental",
+   "cover": "horizon_launch",
+   "description": "A crew has enough electronics to protect a probe. Which fitting will bring it back? Follow Weyland Law-7 from the first chart of a debris field to the instant the docking collar closes.",
+   "comparisons": [
+     [
+       "horizon_old_planner",
+       "horizon_planner",
+       "Oracle · Sen Verge",
+       "Horizon · Sen Verge"
+     ],
+     [
+       "horizon_old_probe",
+       "horizon_probe",
+       "Earlier launch",
+       "Same launch with a visible Flux Liner"
+     ],
+     [
+       "horizon_plain",
+       "horizon_line",
+       "Standard bays",
+       "Independent equipment fits"
+     ]
+   ],
+   "photos": [
+     [
+       "horizon_compare",
+       "Crossing to Calais is pinned. Martyrs of Eden is selected. Neither site's hazard has been identified."
+     ],
+     [
+       "horizon_locked",
+       "Eir's Pearl needs both a drive on the probe and a stronger link on the station."
+     ],
+     [
+       "horizon_departure",
+       "Leclerc Arc leaves the chart. The retired contact keeps its name and cannot accept orders."
+     ],
+     [
+       "horizon_survey",
+       "A pilot has sent Weyland Law-7 to survey the drift. No samples have reached the station."
+     ],
+     [
+       "horizon_reading",
+       "After docking, the station knows of severe radiation and two material signatures. Other materials may remain undetected."
+     ],
+     [
+       "horizon_risk",
+       "Oracle estimates a 12.9–19.7% chance of losing the standard probe, including docking."
+     ],
+     [
+       "horizon_engineering",
+       "The proposed Flux Liner brings the estimate down to 9.8–13.6%. The package still has to be made."
+     ],
+     [
+       "horizon_fitting",
+       "Phoebe Soprano fits the liner at the bay after carrying it from the fabricator."
+     ],
+     [
+       "horizon_probe",
+       "The curved guard beneath the lens now carries a row of blue segments."
+     ],
+     [
+       "horizon_delivery",
+       "The completed flight brought back 19 units of organic matter. The earlier survey brought back information."
+     ],
+     [
+       "horizon_line",
+       "Five bays in the same frame. The controlled hangar pairs a standard cradle with specialized hardware."
+     ],
+     [
+       "horizon_launch",
+       "In a separate fitting trial, a deep-space probe clears the collar. The twin exhausts, sensors and paired cargo panniers share the same hull."
+     ],
+     [
+       "horizon_home",
+       "On approach, the fitted probe turns to align with the tube. The station carries its own antennae and locking hardware."
+     ],
+     [
+       "horizon_fleet",
+       "Six bays, three probes waiting for pilots and one in flight. Two are ready for orders."
+     ],
+     [
+       "horizon_emergency",
+       "Under emergency power, the fleet shows a new report alongside the remaining missions."
+     ],
+     [
+       "horizon_bays",
+       "On a larger station the counts above the list step through the matching bays."
+     ],
+     [
+       "horizon_damage",
+       "An advanced probe returns with a red lens and a scorched panel. The station flags the damage."
+     ],
+     [
+       "horizon_loss",
+       "In the loss trial the commander abandoned a damaged probe. Its Vector Drive appears in the loss report."
+     ],
+     [
+       "horizon_replacement",
+       "The replacement starts with a standard hull. The Deep Array still belongs to the station."
+     ]
+   ],
+   "history": [
+     [
+       "horizon_industry",
+       "Early study A · the round industrial drum and amber band carried into production."
+     ],
+     [
+       "horizon_worn",
+       "Early study B · patched ribs became hard to read against dark panels."
+     ],
+     [
+       "horizon_clinical",
+       "Early study C · the white case helped the optics stand out but obscured the direction of travel."
+     ],
+     [
+       "horizon_red",
+       "Study A under emergency lighting. The production crew kept the pale shell and refined its outline."
+     ]
+   ],
+   "video": [
+     "horizon_demo",
+     "horizon_probe",
+     "Crossing to Calais and Martyrs of Eden · native gameplay, 10× transit with reading pauses and full-speed launch and return · silent"
+   ],
+   "measurements": [
+     [
+       "Time to first fleet view",
+       "Oracle",
+       "Horizon"
+     ],
+     [
+       "One bay",
+       "42.22 ms",
+       "10.72 ms"
+     ],
+     [
+       "Twelve bays",
+       "45.22 ms",
+       "12.08 ms"
+     ],
+     [
+       "Twenty-one bays",
+       "47.10 ms",
+       "13.00 ms"
+     ],
+     [
+       "Risk view · median frame",
+       "1.304 ms",
+       "1.221 ms"
+     ],
+     [
+       "Risk view · 99th percentile",
+       "2.086 ms",
+       "2.005 ms"
+     ]
+   ],
+   "notes": "The first view once spent much of its time preparing letters. Baking common glyphs into the imported fonts kept these three openings inside one 60 Hz frame. Reopening a 21-bay fleet took 0.51 ms at the median, up from 0.41 ms. Each fresh launch used Godot 4.8 at 2560 × 1440 on an RTX 4070. The risk samples cover 360 frames per build. Small differences in steady rendering can vary between runs. The hangar uses controlled fittings. The film follows one crew through actual manufacture, survey and salvage, then adds bays to show fleet operations.",
+   "links": [
+     [
+       "The Judgment of Oracle",
+       "https://lyquid.github.io/driftborne/#oracle"
+     ],
      [
        "The Fire of Prometheus",
        "https://lyquid.github.io/driftborne/#fire"
