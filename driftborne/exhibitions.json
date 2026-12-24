@@ -298,7 +298,7 @@
   "notes":"Godot 4.8 on an RTX 4070 at 2560 × 1440. Each figure is the median frame interval over 360 frames after 60 warm-up frames. Selection changed every sixth frame. The camera and daylight match across planner comparisons. The two-bay flight uses a different station with an extra test bay. Across 1,000 simulated stations, all 12,000 contacts had distinct names within their own station.",
   "links":[["Mission Control","https://lyquid.github.io/driftborne/#pathfinder"],["The Planetary Observatory","https://lyquid.github.io/driftborne/#observatory"]]
  },
- {"id":"wander","title":"The last flight to Leclerc Arc","operation":"Operation Odyssey · Chapter II — Wandering Stars","status":"Experimental","cover":"ws_closing",
+ {"id":"wander","title":"The last flight to Leclerc Arc","operation":"Operation Odyssey · Chapter II — Wandering Stars","status":"Integrated","cover":"ws_closing",
   "description":"Bay I has a pilot on the way. Bay II can watch the same asteroid field slip out of reach. By the time the first probe limps home with two pieces of scrap composite, Leclerc Arc has vanished from the list.",
   "comparisons":[
    ["ws_approach","ws_near","37 minutes left","19 minutes left"],
@@ -319,6 +319,142 @@
   "measurements":[["Survey","Result"],["Stations × days","100 × 30"],["Distinct contacts","41,104"],["Mean active population","10.89"],["Observed range","5–15"],["Time without a water route","4.80%"],["Missed pilot windows","1,508 of 72,000 trials"]],
   "notes":"Godot 4.8, RTX 4070, 2560 × 1440. The photographs and film use two working bays and shortened encounter dates. For the survey we used ordinary lifetimes and allowed a 60-second pilot walk at normal speed. The simulation tests travel and gathering time. Neither available crew nor a successful recovery is guaranteed.",
   "links":[["Two fields beyond the hull","https://lyquid.github.io/driftborne/#odyssey"],["Mission Control","https://lyquid.github.io/driftborne/#pathfinder"]]
+ },
+ {
+   "id": "gold",
+   "title": "The last haul from Varga Arc",
+   "operation": "Operation Odyssey · Chapter III — Gold Rush",
+   "status": "Experimental",
+   "cover": "gr_shared",
+   "description": "The first probe brings home six pieces of composite. After a second trip, two crews race for the same scrap metal. Their probes finish less than a second apart. By the time the last shipment lands, the field has nothing left to give.",
+   "comparisons": [
+     [
+       "gr_signal",
+       "gr_report2",
+       "First contact",
+       "After two trips"
+     ],
+     [
+       "gr_cargo3_1",
+       "gr_cargo3_0",
+       "Bay II delivers 14",
+       "Bay I delivers the last 35"
+     ],
+     [
+       "gr_depleted",
+       "gr_gone",
+       "Stripped but in range",
+       "Contact lost"
+     ]
+   ],
+   "video": [
+     "gr_demo",
+     "gr_competing",
+     "Four expeditions to one asteroid field. Watch for both bays gathering at once and the signal turning red after the last delivery. Native gameplay with pauses and 2×, 4× and 10× playback. Silent, 81 seconds."
+   ],
+   "photos": [
+     [
+       "gr_signal",
+       "Varga Arc comes into range with a strong signal. The crew has no inventory or guarantee of a useful haul."
+     ],
+     [
+       "gr_cargo1_0",
+       "The first delivery brings in six pieces of scrap composite."
+     ],
+     [
+       "gr_cargo2_0",
+       "The next trip yields one more composite and 43 scrap metal. Some of the search comes up short."
+     ],
+     [
+       "gr_report2",
+       "The crew has now recovered two materials. The signal has weakened."
+     ],
+     [
+       "gr_competing",
+       "A second bay can still launch. Its crew gets a warning that another expedition has the same destination."
+     ],
+     [
+       "gr_shared",
+       "Kyle Matsumoto and Mary Myers are both directing probes at Varga Arc."
+     ],
+     [
+       "gr_cargo3_1",
+       "Bay II finishes first. Its 14 units of metal leave 35 for Bay I."
+     ],
+     [
+       "gr_cargo3_0",
+       "The last shipment reaches Bay I. Its report confirms that all accessible salvage is gone."
+     ],
+     [
+       "gr_depleted",
+       "The field is still visible, with its own departure clock. New orders are disabled."
+     ],
+     [
+       "gr_archive",
+       "The Bay I archive lists three deliveries. The other shipment belongs to Bay II."
+     ],
+     [
+       "gr_gone",
+       "The field finally slips out of range."
+     ],
+     [
+       "gr_ledger",
+       "Developer view. Four deliveries account for all 92 metal and seven composite. The game keeps the original totals hidden."
+     ],
+     [
+       "gr_inventory",
+       "Developer view. In 12,000 generated contacts, the largest accessible concentrations were in nebula clouds. Small remnants could take many visits to find."
+     ],
+     [
+       "gr_economy",
+       "Developer view. Two probes following stronger signals brought in more material per hour than two choosing the cheapest flight. Four busy probes left more contacts depleted."
+     ]
+   ],
+   "measurements": [
+     [
+       "Study",
+       "Result"
+     ],
+     [
+       "Expeditions to Varga Arc",
+       "4"
+     ],
+     [
+       "Accounted for at docking",
+       "99 of 99 units"
+     ],
+     [
+       "Fleet trials",
+       "100 worlds × 30 days × 4 policies"
+     ],
+     [
+       "Completed salvage operations",
+       "1,027,931"
+     ],
+     [
+       "Materials delivered",
+       "15,274,003 units"
+     ],
+     [
+       "Unexplained difference",
+       "0 units"
+     ]
+   ],
+   "notes": "Godot 4.8, RTX 4070, 2560 × 1440. The station uses real pilots, power, cargo and a shortened contact lifetime. The fleet study uses ordinary lifetimes, a fixed pilot walk and unlimited station services. Each probe takes only what remains when it finishes gathering.",
+   "links": [
+     [
+       "Wandering Stars",
+       "https://lyquid.github.io/driftborne/#wander"
+     ],
+     [
+       "Genesis",
+       "https://lyquid.github.io/driftborne/#odyssey"
+     ],
+     [
+       "Mission Control",
+       "https://lyquid.github.io/driftborne/#pathfinder"
+     ]
+   ]
  },
  {"id":"architecture","title":"Station Architecture","operation":"Daedalus","status":"Integrated","cover":"tiny-overview","description":"A crew needs a route from the airlock to the workshop. Follow the corridors as the generator fits rooms, junctions and machinery around that simple journey.",
  "comparisons":[["before-overview","after-overview","Earlier layout","Daedalus"]],
