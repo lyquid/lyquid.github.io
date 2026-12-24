@@ -460,7 +460,7 @@
    "id": "reach",
    "title": "The Reach of Daedalus",
    "operation": "Operation Odyssey · Chapter IV — Daedalus",
-   "status": "Experimental",
+   "status": "Integrated",
    "cover": "dd_deep_array_fit",
    "description": "Eir’s Pearl lies beyond the reach of Bay I. A wreck near home supplies the electronics for a new antenna. Two crew members take turns at the launch tube, fitting the machines that will get Weyland Law-7 there and back.",
    "comparisons": [
@@ -612,7 +612,7 @@
    "id": "fire",
    "title": "The Fire of Prometheus",
    "operation": "Operation Odyssey · Chapter V",
-   "status": "Experimental",
+   "status": "Integrated",
    "cover": "fire_report",
    "description": "USV False Deliverance is drifting away. Its first signal tells the crew little about the cargo. Follow the workers who build a better receiver, the probe that brings back evidence of an artifact and the machine that takes its place.",
    "comparisons": [
@@ -799,6 +799,138 @@
      [
        "Mission Control",
        "https://lyquid.github.io/driftborne/#pathfinder"
+     ]
+   ]
+ },
+ {
+   "id": "oracle",
+   "title": "The Judgment of Oracle",
+   "operation": "Operation Odyssey · Chapter VI",
+   "status": "Experimental",
+   "cover": "oracle_launch7290",
+   "description": "A probe is about to leave for Martyrs of Eden. A survey has identified severe radiation. The crew has enough composite for one Flux Liner. How much danger will that remove, and how much will remain when the probe comes home?",
+   "comparisons": [
+     [
+       "oracle_unknown",
+       "oracle_standard",
+       "Station watch",
+       "Survey returned"
+     ],
+     [
+       "oracle_irrelevant",
+       "oracle_flux_liner",
+       "Impact Mesh",
+       "Flux Liner"
+     ],
+     [
+       "oracle_standard",
+       "oracle_fitted",
+       "Standard guard",
+       "Liner fitted"
+     ]
+   ],
+   "photos": [
+     [
+       "oracle_contact",
+       "The watch registers a strong exposure signal. Its source is still unknown."
+     ],
+     [
+       "oracle_unknown",
+       "The first estimate spans 8.9–19.7% loss, including docking. The commander has no specific equipment recommendation."
+     ],
+     [
+       "oracle_survey",
+       "The commander switches to reconnaissance. This flight spends seven seconds at the site and takes no cargo."
+     ],
+     [
+       "oracle_surveygathering",
+       "Weyland Law-7 observes the drift. Its report is still aboard."
+     ],
+     [
+       "oracle_reading",
+       "The survey identifies radiation in the highest quarter of the scale."
+     ],
+     [
+       "oracle_standard",
+       "The pilot has yet to reach the console. The lower line shows how the estimate changes between skill 0 and skill 10."
+     ],
+     [
+       "oracle_irrelevant",
+       "Impact Mesh makes no difference to the radiation estimate."
+     ],
+     [
+       "oracle_flux_liner",
+       "The proposed liner lowers the estimated range. The crew must build and install it first."
+     ],
+     [
+       "oracle_flux_liner_fit",
+       "A crew member completes the fitting at Bay I."
+     ],
+     [
+       "oracle_fitted",
+       "The liner is aboard. Even the lower estimate of total loss is close to one chance in ten."
+     ],
+     [
+       "oracle_launch7290",
+       "The pilot reaches the console and Weyland Law-7 leaves the bay for a second visit to the drift."
+     ],
+     [
+       "oracle_history",
+       "The archive records the pilot’s skill and the return of 19 units of organic matter."
+     ],
+     [
+       "oracle_validation",
+       "Laboratory comparison of predicted and observed losses, including docking, at six severe contacts."
+     ],
+     [
+       "oracle_economy",
+       "Useful cargo after equipment costs. Constant access to replacement parts lets the most expensive fleet spend more composite than it brings home."
+     ]
+   ],
+   "video": [
+     "oracle_demo",
+     "oracle_launch7290",
+     "Two visits to Martyrs of Eden · native gameplay at 10× with a normal-speed launch and reading pauses · silent"
+   ],
+   "measurements": [
+     [
+       "Same drift, same weather",
+       "Laboratory probability of loss"
+     ],
+     [
+       "Standard probe · pilot skill 0",
+       "17.85%"
+     ],
+     [
+       "Standard probe · skill 7",
+       "14.54%"
+     ],
+     [
+       "Field Imager · skill 7",
+       "14.54%"
+     ],
+     [
+       "Impact Mesh · skill 7",
+       "14.54%"
+     ],
+     [
+       "Flux Liner · skill 7",
+       "10.89%"
+     ],
+     [
+       "Flux Liner · skill 10",
+       "9.95%"
+     ]
+   ],
+   "notes": "The commander sees ranges. The table holds the weather fixed at the first survey return and compares the underlying probabilities, including docking. Equipment trials repeat each flight 200,000 times. The economic study follows one ideal bay on 100 worlds over 30 days per policy. It counts metal, composite, electronics, water and organic matter equally. The full fleet used 40,530 composite on replacements and brought back 38,572. Real stations also need power, storage and workers.",
+   "links": [
+     [
+       "The Fire of Prometheus",
+       "https://lyquid.github.io/driftborne/#fire"
+     ],
+     [
+       "The Reach of Daedalus",
+       "https://lyquid.github.io/driftborne/#reach"
      ]
    ]
  },
