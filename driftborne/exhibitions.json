@@ -282,8 +282,8 @@
  {"id":"odyssey","title":"Two fields beyond the hull","operation":"Operation Odyssey · Chapter I — Genesis","status":"Experimental","cover":"od_outer",
   "description":"Both probes are bound for asteroid fields. Phaethon Rifts is close, with a faint salvage signal. Leclerc Arc costs five more watt-hours to reach. Follow the crews from the first orders to the damage report.",
   "comparisons":[
-   ["pf_brief","od_brief","Pathfinder · one asteroid field","Genesis · two named routes"],
-   ["pf_planner","od_planner","Six destination classes","Twelve individual contacts"]
+   ["pf_brief","od_brief","Pathfinder briefing","Genesis briefing"],
+   ["pf_planner","od_planner","Six classes","Twelve contacts"]
   ],
   "video":["od_demo","od_outer","Two orders from the same paused station. Watch the clock run at 10× while the pilots walk and the first probe leaves. It returns to 1× for the second departure. Silent, 27 seconds at 30 fps."],
   "photos":[
