@@ -467,20 +467,20 @@
      [
        "dd_locked",
        "dd_partial",
-       "Standard probe and bay",
+       "Standard bay",
        "Vector Drive fitted"
      ],
      [
        "dd_partial",
        "dd_ready",
-       "Link still too short",
+       "Short link",
        "Deep Array online"
      ],
      [
        "dd_ready",
        "dd_replacement",
        "Weyland Law-7",
-       "Standard replacement"
+       "Replacement"
      ]
    ],
    "video": [
