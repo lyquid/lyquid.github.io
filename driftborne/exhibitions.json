@@ -608,6 +608,200 @@
      ]
    ]
  },
+ {
+   "id": "fire",
+   "title": "The Fire of Prometheus",
+   "operation": "Operation Odyssey · Chapter V",
+   "status": "Experimental",
+   "cover": "fire_report",
+   "description": "USV False Deliverance is drifting away. Its first signal tells the crew little about the cargo. Follow the workers who build a better receiver, the probe that brings back evidence of an artifact and the machine that takes its place.",
+   "comparisons": [
+     [
+       "fire_watch",
+       "fire_relay",
+       "Watch",
+       "Array"
+     ],
+     [
+       "fire_relay",
+       "fire_report",
+       "Remote",
+       "Survey"
+     ],
+     [
+       "fire_report",
+       "fire_outdated",
+       "First report",
+       "After salvage"
+     ],
+     [
+       "fire_outdated",
+       "fire_memory",
+       "First probe",
+       "Replacement"
+     ]
+   ],
+   "photos": [
+     [
+       "fire_watch",
+       "The watch detects a plague freighter with a moderate cargo signal. Its contents are unresolved."
+     ],
+     [
+       "fire_source",
+       "A different wreck, Crossing to Calais, offers a chance to find parts."
+     ],
+     [
+       "fire_salvagedocked",
+       "Six scrap electronics arrive at the station."
+     ],
+     [
+       "fire_signal_array",
+       "A new receiver will extend the detection radius from 37 to 56."
+     ],
+     [
+       "fire_signal_array_build",
+       "The Fabricator works on the Signal Array while the bay waits."
+     ],
+     [
+       "fire_signal_array_fit",
+       "Natasha Pierce installs the receiver at Bay I."
+     ],
+     [
+       "fire_relay",
+       "The receiver distinguishes organic matter and electronics. Both quantities remain unknown."
+     ],
+     [
+       "fire_spectrometer",
+       "The Spectrometer narrows survey estimates from 32 possible counts to eight."
+     ],
+     [
+       "fire_field_imager",
+       "The Field Imager adds finer hazard readings. Together the instruments can identify anomalies."
+     ],
+     [
+       "fire_field_imager_fit",
+       "Zella Hudson fits the probe’s last instrument."
+     ],
+     [
+       "fire_authorize",
+       "The commander commits 35 Wh to a survey. Seven seconds on site, no extraction."
+     ],
+     [
+       "fire_surveytraveling",
+       "The probe heads for the freighter with a pilot assigned."
+     ],
+     [
+       "fire_surveygathering",
+       "On site, the probe surveys the hold."
+     ],
+     [
+       "fire_surveyreturning",
+       "The returning probe still carries the only copy of the survey."
+     ],
+     [
+       "fire_surveydocked",
+       "The station receives three material signatures at docking."
+     ],
+     [
+       "fire_report",
+       "A third signature appears. The instrument places the artifact count between one and eight."
+     ],
+     [
+       "fire_attemptreturn",
+       "An empty return leaves the question of depletion open."
+     ],
+     [
+       "fire_salvagereturn",
+       "The next trip delivers 16 units of organic matter."
+     ],
+     [
+       "fire_outdated",
+       "The old survey estimate turns amber. A new measurement places organic matter between 49 and 64 units."
+     ],
+     [
+       "fire_history",
+       "Bay I records one survey and two attempts to recover cargo from the freighter."
+     ],
+     [
+       "fire_damaged",
+       "On the next return the damaged probe faces abandonment."
+     ],
+     [
+       "fire_lost",
+       "The station starts rebuilding after the commander abandons the probe."
+     ],
+     [
+       "fire_memory",
+       "A replacement with standard instruments can read the original probe’s survey."
+     ],
+     [
+       "fire_survivor",
+       "The Signal Array remains with the bay. Both probe instruments are gone."
+     ]
+   ],
+   "video": [
+     "fire_demo",
+     "fire_report",
+     "The last report from Weyland Law-7 · native gameplay at 10× with reading pauses · silent"
+   ],
+   "measurements": [
+     [
+       "Observation study",
+       "Result"
+     ],
+     [
+       "Contacts found by the watch",
+       "11,305 of 12,000"
+     ],
+     [
+       "Contacts found by the array",
+       "12,000 of 12,000"
+     ],
+     [
+       "Uncommon signatures resolved remotely",
+       "4,646 of 6,478"
+     ],
+     [
+       "Artifact signatures resolved remotely",
+       "0 of 2,764"
+     ],
+     [
+       "Artifact signatures found by a fully equipped survey",
+       "2,764 of 2,764"
+     ],
+     [
+       "Quantity intervals containing the sampled count",
+       "29,627 of 29,627"
+     ],
+     [
+       "Net electronics per hour, basic signal priority",
+       "0.76"
+     ],
+     [
+       "Net electronics per hour, array targeting",
+       "2.19"
+     ],
+     [
+       "Net electronics per hour, full equipment with selective surveys",
+       "2.01"
+     ]
+   ],
+   "notes": "These views follow one freighter over time. The count ranges describe the instant of observation. A separate study sampled 2,000 sites of each class at creation, including sites outside flight range. The economy trial followed one ideal bay on 100 worlds for 30 station days per strategy. It charged for the instruments and their replacements. Targeting electronics improved the supply of circuits at the cost of less total cargo.",
+   "links": [
+     [
+       "The Reach of Daedalus",
+       "https://lyquid.github.io/driftborne/#reach"
+     ],
+     [
+       "The last haul from Varga Arc",
+       "https://lyquid.github.io/driftborne/#gold"
+     ],
+     [
+       "Mission Control",
+       "https://lyquid.github.io/driftborne/#pathfinder"
+     ]
+   ]
+ },
  {"id":"architecture","title":"Station Architecture","operation":"Daedalus","status":"Integrated","cover":"tiny-overview","description":"A crew needs a route from the airlock to the workshop. Follow the corridors as the generator fits rooms, junctions and machinery around that simple journey.",
  "comparisons":[["before-overview","after-overview","Earlier layout","Daedalus"]],
  "photos":[["tiny-overview","A compact outpost"],["large-overview","Long connections"],["massive-overview","The expanded station"],["after-crew","Crew quarters"],["av-bay-orientations","Building along the hull"],["detail-after","Deck materials in close-up"]],
