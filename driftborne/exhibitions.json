@@ -279,7 +279,7 @@
   "notes":"Godot 4.8, RTX 4070, 2560 × 1440. Each view was sampled over 360 frames after 60 warm-up frames. GPU timings cover the main viewport. The first three views share a daylight scene. The remaining views were captured later in orbit. Loss and grid depletion were staged in a test station.",
   "links":[["Machines of Survival","https://lyquid.github.io/driftborne/#machines"],["Godot · Interface animation","https://docs.godotengine.org/en/4.8/classes/class_tween.html"]]
  },
- {"id":"odyssey","title":"Two fields beyond the hull","operation":"Operation Odyssey · Chapter I — Genesis","status":"Experimental","cover":"od_outer",
+ {"id":"odyssey","title":"Two fields beyond the hull","operation":"Operation Odyssey · Chapter I — Genesis","status":"Integrated","cover":"od_outer",
   "description":"Both probes are bound for asteroid fields. Phaethon Rifts is close, with a faint salvage signal. Leclerc Arc costs five more watt-hours to reach. Follow the crews from the first orders to the damage report.",
   "comparisons":[
    ["pf_brief","od_brief","Pathfinder briefing","Genesis briefing"],
@@ -297,6 +297,28 @@
   "measurements":[["Destination list","Closed (ms)","Planner (ms)","Selection (ms)"],["Pathfinder · 6","1.720","1.775","—"],["Genesis · 12","1.799","1.910","1.859"],["Genesis · 120","1.821","1.928","1.874"]],
   "notes":"Godot 4.8 on an RTX 4070 at 2560 × 1440. Each figure is the median frame interval over 360 frames after 60 warm-up frames. Selection changed every sixth frame. The camera and daylight match across planner comparisons. The two-bay flight uses a different station with an extra test bay. Across 1,000 simulated stations, all 12,000 contacts had distinct names within their own station.",
   "links":[["Mission Control","https://lyquid.github.io/driftborne/#pathfinder"],["The Planetary Observatory","https://lyquid.github.io/driftborne/#observatory"]]
+ },
+ {"id":"wander","title":"The last flight to Leclerc Arc","operation":"Operation Odyssey · Chapter II — Wandering Stars","status":"Experimental","cover":"ws_closing",
+  "description":"Bay I has a pilot on the way. Bay II can watch the same asteroid field slip out of reach. By the time the first probe limps home with two pieces of scrap composite, Leclerc Arc has vanished from the list.",
+  "comparisons":[
+   ["ws_approach","ws_near","37 minutes left","19 minutes left"],
+   ["ws_closing","ws_unreachable","Launch possible","Too late to gather"],
+   ["ws_lost","ws_return","Bay II loses contact","Bay I returns"]
+  ],
+  "video":["ws_demo","ws_return","One uninterrupted flight at normal speed. Watch the new contacts arrive, a pilot reach the console, and the second bay lose its opportunity. The damaged probe returns on its original flight plan. Silent, 65 seconds at 30 fps."],
+  "photos":[
+   ["ws_new","Two contacts appear while Leclerc Arc stays selected. The new contacts button leads to them."],
+   ["ws_arrivals","Idunn Reach is already receding. Withered Comfort is still approaching. Both appear at the end of the list."],
+   ["ws_closing","The station clock shows about 15 minutes until departure. Allowing for transit and gathering, the pilot has about 24 seconds at normal speed."],
+   ["ws_unreachable","Bay II can still see the field. Its probe can no longer finish gathering in time."],
+   ["ws_lost","Bay II keeps the name of the lost contact and disables launch. No other destination takes its place in the briefing."],
+   ["ws_return","Bay I receives a damage report. The departure label and original destination stay visible during the return."],
+   ["ws_history","The bay archive keeps the field’s name, classification and number after the probe docks."],
+   ["ws_timeline","The upper trace follows the first week at one station. The bars below show how often each resource lacked a viable route across 3,000 station days. Water had the most gaps."]
+  ],
+  "measurements":[["Survey","Result"],["Stations × days","100 × 30"],["Distinct contacts","41,104"],["Mean active population","10.89"],["Observed range","5–15"],["Time without a water route","4.80%"],["Missed pilot windows","1,508 of 72,000 trials"]],
+  "notes":"Godot 4.8, RTX 4070, 2560 × 1440. The photographs and film use two working bays and shortened encounter dates. For the survey we used ordinary lifetimes and allowed a 60-second pilot walk at normal speed. The simulation tests travel and gathering time. Neither available crew nor a successful recovery is guaranteed.",
+  "links":[["Two fields beyond the hull","https://lyquid.github.io/driftborne/#odyssey"],["Mission Control","https://lyquid.github.io/driftborne/#pathfinder"]]
  },
  {"id":"architecture","title":"Station Architecture","operation":"Daedalus","status":"Integrated","cover":"tiny-overview","description":"A crew needs a route from the airlock to the workshop. Follow the corridors as the generator fits rooms, junctions and machinery around that simple journey.",
  "comparisons":[["before-overview","after-overview","Earlier layout","Daedalus"]],
