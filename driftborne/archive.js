@@ -189,6 +189,7 @@ function room(e,t){
     (e.video?movie(...e.video):'')+(e.photos?gallery(e.photos):'')+
     (e.measurements?table(e.measurements):'')+
     (e.notes?`<p class="fine">${e.notes}</p>`:'')+
+    (e.legacy?'<h2>Scientific legacy</h2>'+e.legacy.map(text=>'<p>'+text+'</p>').join(''):'')+
     (e.history?`<h2>Historical studies</h2>`+gallery(e.history):'')+
     (e.links||[]).map(([title,href])=>`<a class="action" href="${href}">${title} ↗</a>`).join('')+
     (e.id==='engineering'?`<h2>A world resumed</h2><p>A fresh game saved its Ocean world at tick 97. A second process read the planet back in 2.01 seconds including session restoration, with the same weather phases before the next tick.</p>${gallery([['live','The Trilobite Trench · Ocean · seed tempest-1']])}`:'')

@@ -1114,8 +1114,13 @@
    "id": "voyage",
    "title": "The Long Voyage",
    "operation": "Operation Odyssey · Chapter VIII",
-   "status": "Experimental",
+   "status": "Integrated",
    "cover": "voyage_first",
+   "legacy": [
+     "Across eight chapters, the crew learned to find moving destinations, share finite salvage, fit probes, gather intelligence and weigh the dangers of a flight. Horizon brought those choices into Mission Control. The Long Voyage put the whole station to the test.",
+     "The archive keeps all 94 trials, spanning 868 station days. Two crews completed 90 days. The crew in this film died with 326 rations still aboard. A warehouse count cannot tell us whether someone can reach a meal.",
+     "On one large layout all five crew died under Standard events. With the same commander strategy and quieter events, all five reached day seven. The permanent calibration record keeps both outcomes so future crews can test how repairs, oxygen and access to supplies affect survival."
+   ],
    "description": "The first probe returns with four pieces of electronics. Eight days later, the station still has food. Follow Aelinor, Zion and Beckett through the decisions that separate a full cargo bay from a crew that can reach it.",
    "comparisons": [
      [
