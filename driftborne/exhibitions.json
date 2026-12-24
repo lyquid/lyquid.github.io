@@ -1,10 +1,10 @@
 [
- {"id":"observatory","title":"The Planetary Observatory","operation":"Genesis · Tempest · Cumulus · Zenith","status":"Experimental","cover":"ocean_42_weather","description":"Thirty-two worlds in eight families. Follow a storm from the sunlit ocean into the long shadow of night."},
+ {"id":"observatory","title":"The Planetary Observatory","operation":"Genesis · Tempest · Cumulus · Zenith","status":"Integrated","cover":"ocean_42_weather","description":"Thirty-two worlds in eight families. Follow a storm from the sunlit ocean into the long shadow of night."},
  {
   "id": "cumulus",
   "title": "Inside the eyewall",
   "operation": "Operation Cumulus",
-  "status": "Experimental",
+  "status": "Integrated",
   "cover": "cu_4k_ocean_42_oblique",
   "description": "A dark opening in the clouds of Esheshesh Trench. From directly above, it looks small. Tilt towards the horizon and the walls rise into the sunlight.",
   "clouds": {
@@ -22,7 +22,7 @@
    },
    "models": {
     "c": "Tempest",
-    "e": "Cumulus · selected",
+    "e": "Cumulus · integrated",
     "r": "Titan · reference",
     "a": "Original · v26",
     "b": "Genesis · v30",
@@ -117,7 +117,7 @@
     "2.587"
    ],
    [
-    "Cumulus · selected",
+    "Cumulus · before Zenith",
     "1.344",
     "2.523",
     "5.483"
@@ -129,9 +129,9 @@
   "id": "zenith",
   "title": "Two skies, one storm",
   "operation": "Operation Zenith",
-  "status": "Experimental",
+  "status": "Integrated",
   "cover": "zen_ocean_storm_high",
-  "description": "Above Esheshesh Trench, the same spiral fills both skies. Slide across the eye to see how sunlight separates the towers along its rim. Medium uses layers of cloud. High follows the light through their depth.",
+  "description": "Above Esheshesh Trench, the same spiral fills both skies. Slide across the eye to see how sunlight separates the towers along its rim. Medium, the default, uses Tempest’s cloud layers. High traces light through Cumulus towers.",
   "comparisons": [
    [
     "zen_ocean_storm_medium",
@@ -272,7 +272,7 @@
  "comparisons":[["light-breach","light-restored","Hull breach","Recovered"]],
  "photos":[["av-eclipse","Eclipse"],["av-door-locked","Sealed passage"],["av-emergency","Emergency power"],["av-breach","Hull damage"],["light-oxygen","Oxygen display"],["welding","Repair work"]],
  "history":[["impact","Impact study"],["debris","Debris study"]]},
- {"id":"engineering","title":"The Engineering Archives","operation":"Cloud laboratory · Tempest, Cumulus and Zenith","status":"Experimental","cover":"earth_42_coast","description":"Take a storm apart, layer by layer. Compare five ways to render a cloud and inspect the cost of each one.",
+ {"id":"engineering","title":"The Engineering Archives","operation":"Genesis · Tempest · Cumulus · Zenith","status":"Integrated","cover":"earth_42_coast","description":"Take a storm apart, layer by layer. Compare five early cloud experiments with the skies that made it into Driftborne.",
  "measurements":[["Background GPU","1080p","1440p","Near · 1440p"],["Original · historical","0.787","1.285","—"],["Genesis","0.623","1.002","1.823"],["Tempest","0.655","1.052","1.940"],["A · hybrid","0.656","1.052","1.936"],["B · optical columns","0.632","1.050","1.935"],["C · volume","1.061","1.764","3.844"],["D · occupancy","1.040","1.724","3.712"],["E · selective","0.734","1.210","2.367"]],
  "notes":"Milliseconds on an RTX 4070 in Godot 4.8 Forward+. Each figure is the median of case medians over 120 measured frames per case after 36 warm-up frames. Two orbital positions and three wet families at seed 42. The close pass adds one position per family. The original measurements come from an earlier run. A–E use a separate research shader."}
 ]

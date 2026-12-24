@@ -84,12 +84,12 @@ function evolution(t){
   const seeds = data.worlds.filter(v=>v.type===t).map(v=>[v.seed,v.name+' · '+v.seed])
   const [id,name] = difficult[t]
   seeds.push([id,name+' · '+id+' (survey)'])
-  return `<div class="intro"><small>${link('observatory/'+t,'Observatory')} &nbsp; / &nbsp; Historical and experimental</small><h1>The evolution of worlds</h1>
+  return `<div class="intro"><small>${link('observatory/'+t,'Observatory')} &nbsp; / &nbsp; Genesis · Tempest · Integrated</small><h1>The evolution of worlds</h1>
     <p>Drag across the photograph. The camera, star, exposure and seed stay fixed. Genesis redraws the coast. Tempest changes the light inside the clouds.</p></div>`
     +action('cumulus/'+t,'Continue to Cumulus')+familyLinks('evolution',t,Object.keys(difficult))+
     `<div class="controls">${select('seed','World',Object.fromEntries(seeds),42)}<div id="view"></div>
     ${select('pair','Generations',{bc:'Genesis → Tempest',ab:'Original → Genesis',ac:'Original → Tempest'},'bc')}</div>
-    <div id="comparison"></div><p class="fine">Original v26 is historical. Genesis v30 and Tempest are experimental. Select a caption to open the original capture. The additional survey seed uses reduced settings, with no drainage or starfield in Tempest.</p>
+    <div id="comparison"></div><p class="fine">Original v26 is historical. Genesis v30 shapes the terrain at both cloud settings. Tempest powers the default Medium setting. Select a caption to open the original capture. The additional survey seed uses reduced settings, with no drainage or starfield in Tempest.</p>
     <div class="end">${link('observatory/'+t,'Return to the planets')}${link('engineering/'+t,'The engineering record')}</div>`
 }
 function refresh(t,reset=false){
@@ -106,14 +106,14 @@ function lab(t){
   const methods = ['A · Enhanced hybrid','B · Optical columns','C · Density volume','D · Occupancy bounds','E · Selective storms']
   return familyLinks('engineering',t,Object.keys(difficult))+`
     <div class="album"><small>${world(t,42).name} · ${families[t][0]} · Seed 42</small><h2>Inside a storm</h2>
-    <p>Genesis places the storm. Tempest builds a map of how much light can pass through each column of cloud. Light still comes from the moving star, so an eyewall can cast a shadow across itself.</p>
+    <p>Genesis places the storm. Tempest maps how much light passes through each column of cloud. Cumulus gives the towers height. Zenith lets players switch between Tempest at Medium and Cumulus at High. The five studies below show earlier research.</p>
     ${compare([t+'_method0',t+'_method1','Hybrid','Optical columns'])}
     ${gallery(methods.map((v,i)=>[t+'_method'+i,v]))}
     <details open><summary>Weather fields and illumination</summary>
     ${gallery(items.concat([['profiles','Packed volume and occupancy'],['clouds','Isolated clouds'],['direct','Direct light'],['shadow','Internal transmission'],['footprint','Surface shadows'],['without_air','Without atmosphere'],['composite','Final composition']]).map(([k,v])=>[t+'_'+k,v]))}</details>
     <details><summary>Geography, atmosphere and storage</summary>
     <p>The generator finds the nearest shore across a sphere, including across the map seam. That distance shapes shelves and coastal weather. A separate atmospheric shell scatters starlight along the line of sight, giving the horizon its luminous edge.</p>
-    <p>The cloud volume test uses eight height samples. An occupancy map rules out empty samples. It does not measure distance to a cloud boundary. Across 18 matched captures the bounded and unbounded output hashes agreed. The selected renderer uses optical columns and a relief map instead. Both are stored with the planet.</p>
+    <p>The cloud volume test uses eight height samples. An occupancy map rules out empty samples. It does not measure distance to a cloud boundary. Across 18 matched captures the bounded and unbounded output hashes agreed. The Medium renderer uses optical columns and a relief map. Both are stored with the planet.</p>
     <h3>Esheshesh Trench · Ocean 42</h3><p>Column resolution studies. The largest map costs four times as much texture memory as the middle one.</p>
     ${gallery([['res2048','2K · 10.7 MiB'],['res4096','4K · 42.7 MiB'],['res8192','8K · 170.7 MiB']])}</details>
     <h2>One hundred skies</h2><p>The first four disks in each sheet use full generation at seeds 42, 0, 12345 and 1157524082. The remaining 96 start at 39200, adding 271 each time in reading order. Those survey disks use 768² fields, 2K clouds, a shared palette per family and omit rivers and stars.</p>
@@ -132,7 +132,7 @@ function clouds(e,t) {
   return intro(e)+familyLinks('cumulus',t,Object.keys(difficult))+
     `<div id="sky-controls" class="controls">${select('planet','World · seed',seeds,42)}
     <div id="pose"></div><div id="before"></div><div id="after"></div></div>
-    <div id="sky-pair"></div><p class="fine">Drag to compare. Open either caption for the full image. The camera, star and exposure stay fixed. Original predates the new geography and circulation. Titan follows light through a volume. Cumulus is the version selected for the experimental game branch, pending review.</p>
+    <div id="sky-pair"></div><p class="fine">Drag to compare. Open either caption for the full image. The camera, star and exposure stay fixed. These photographs show Cumulus before Zenith refined the High setting. Titan and the lettered prototypes are research tools. ${link('zenith','Compare the integrated Medium and High settings')}</p>
     <h2>Above the storm</h2><p>${world(t,42).name} · ${families[t][0]} · seed 42 · Cumulus in 4K</p>${gallery(photos)}
     <h2>At cloud level</h2><p>Ocean · seed 42. Six details cut directly from the 4K photographs. Watch how one summit casts a shadow across the next.</p>
     <div class="controls" id="cuts">${select('detail','Field of view',cuts,'wall')}
@@ -144,7 +144,7 @@ function clouds(e,t) {
     <h2>Titan</h2><p>Each ray passes through clouds that grow at different heights. A second ray traces a path towards the star. The towers above it can block the light. These four studies use longer calculations than the game can afford each frame.</p>
     ${gallery(['storm','oblique','weather','dusk'].map(k=>['cu_ref_'+k,poses[k]+' · reference · 4K']))}
     <h2>From the laboratory to orbit</h2><p>In the first comparison choose Ocean, seed 42, then the close pass or the oblique view to try every prototype. A and B shorten the rays. B also reduces the whole frame before enlarging it. C flattens the storm into a single surface. D restores depth but leaves bands on the slopes.</p>
-    <p>The selected version records thickness, height, exposure to open sky and a separate veil of ice. It rebuilds the cloud along the line of sight and checks for shadows as the light moves. The smallest edges still look softer than Titan’s.</p>
+    <p>Cumulus records thickness, height, exposure to open sky and a separate veil of ice. It rebuilds the cloud along the line of sight and checks for shadows as the light moves. The smallest edges still look softer than Titan’s.</p>
     ${table(e.measurements)}<p class="fine">${e.notes}</p>
     <h2>Profiles of a storm</h2><p>Ocean · seed 42. The first pair uses the planet’s weather. The next four isolate individual families. Each section cuts through the storm from the surface to the high ice, with height exaggerated.</p>
     ${gallery(detail)}<h2>Following the light</h2>${gallery(diagnostics)}
