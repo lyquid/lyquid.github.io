@@ -945,20 +945,20 @@
      [
        "horizon_old_planner",
        "horizon_planner",
-       "Oracle · Sen Verge",
-       "Horizon · Sen Verge"
+       "Oracle planner",
+       "Horizon planner"
      ],
      [
        "horizon_old_probe",
        "horizon_probe",
-       "Earlier launch",
-       "Same launch with a visible Flux Liner"
+       "Earlier hull",
+       "Visible Flux Liner"
      ],
      [
        "horizon_plain",
        "horizon_line",
        "Standard bays",
-       "Independent equipment fits"
+       "Specialized bays"
      ]
    ],
    "photos": [
