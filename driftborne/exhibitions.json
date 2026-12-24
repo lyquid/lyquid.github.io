@@ -254,6 +254,31 @@
    ]
   ]
  },
+ {"id":"pathfinder","title":"Mission Control","operation":"Operation Pathfinder","status":"Experimental","cover":"pf_plan_many",
+  "description":"A probe leaves the hull for an asteroid field. Follow the pilot to the console, watch the salvage run and see how a power shortage affects the fleet. The fleet slides left to keep the selected mission in the center.",
+  "comparisons":[
+   ["pf_legacy_fleet","pf_one","Single station","Fleet overview"],
+   ["pf_legacy_planner","pf_planner","Destination popup","Mission planner"],
+   ["pf_legacy_active","pf_active","Flight window","Outbound telemetry"]
+  ],
+  "video":["pf_demo","pf_plan_many","From a paused order to docking · 56 seconds at 60 fps. The clock runs at 10× during the pilot walk and returns to 1× for launch and flight. Silent exhibition copy."],
+  "photos":[
+   ["pf_fleet","Five bays share a console. One probe is outbound, another awaits a pilot and three are ready."],
+   ["pf_plan_many","Bay II considers the Derelict Hulk while Bay I travels to the asteroid field."],
+   ["pf_brief","The asteroid field briefing gives the flight time, energy cost and possible salvage before authorization."],
+   ["pf_queued","The pilot order has been accepted. The probe is still in its launch tube."],
+   ["pf_multi","Outbound telemetry separates total flight progress from progress on this leg."],
+   ["pf_returning","On the way back, the cargo manifest stays sealed until docking."],
+   ["pf_docked","Four units of scrap composite reach the station. The probe begins to recharge."],
+   ["pf_reconstruction","After a staged loss of signal, Bay II fabricates a replacement."],
+   ["pf_grid","With the grid depleted, recharge stops and the estimate disappears."],
+   ["pf_warning","An empty grid blocks the 45 Wh launch to Charnel Drift."],
+   ["pf_large","Twenty-one bays in registration order. Scroll past the first six to reach the rest of the fleet."]
+  ],
+  "measurements":[["View","Median frame (ms)","Median GPU (ms)"],["Closed","1.720","0.098"],["Fleet","1.752","0.126"],["Planner","1.775","0.149"],["Outbound","1.017","0.141"],["21 bays","1.025","0.134"],["Rapid switching","1.084","0.155"]],
+  "notes":"Godot 4.8, RTX 4070, 2560 × 1440. Each view was sampled over 360 frames after 60 warm-up frames. GPU timings cover the main viewport. The first three views share a daylight scene. The remaining views were captured later in orbit. Loss and grid depletion were staged in a test station.",
+  "links":[["Machines of Survival","https://lyquid.github.io/driftborne/#machines"],["Godot · Interface animation","https://docs.godotengine.org/en/4.8/classes/class_tween.html"]]
+ },
  {"id":"architecture","title":"Station Architecture","operation":"Daedalus","status":"Integrated","cover":"tiny-overview","description":"A crew needs a route from the airlock to the workshop. Follow the corridors as the generator fits rooms, junctions and machinery around that simple journey.",
  "comparisons":[["before-overview","after-overview","Earlier layout","Daedalus"]],
  "photos":[["tiny-overview","A compact outpost"],["large-overview","Long connections"],["massive-overview","The expanded station"],["after-crew","Crew quarters"],["av-bay-orientations","Building along the hull"],["detail-after","Deck materials in close-up"]],
