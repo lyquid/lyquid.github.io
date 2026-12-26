@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030506">
 <title>Driftborne — The Archives</title>
-<meta name="description" content="A photographic record of Driftborne. Explore procedural worlds, the stations above them and the machines that keep their crews alive.">
-<meta property="og:title" content="Driftborne — The Archives">
-<meta property="og:image" content="https://lyquid.github.io/driftborne/small/ocean_42_weather.webp">
-<link rel="stylesheet" href="archive.css">
-<script type="module" src="archive.js?edition=voyage2"></script>
+<meta name="description" content="Explore Driftborne’s photographic museum. In The Art of Survival, see how two studies of a space station shaped Airframe, from hull to console.">
+<meta property="og:title" content="Driftborne — The Archives · The Art of Survival">
+<meta property="og:image:alt" content="A pressure hull illuminated against the arc of a planet.">
+<meta property="og:image" content="https://lyquid.github.io/driftborne/small/mo_arrival.webp">
+<link rel="stylesheet" href="archive.css?edition=monolith1">
+<script type="module" src="archive.js?edition=monolith1"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23c7d17c%22%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2215%22/%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2224%22%20rx%3D%2225%22%20ry%3D%227%22%20transform%3D%22rotate%28-36%2024%2024%29%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2210%22%20r%3D%222%22%20fill%3D%22%23c7d17c%22/%3E%3Cpath%20d%3D%22M24%203V13M24%2035V45%22/%3E%3C/svg%3E">
 </head>
 <body>
 <header>
@@ -20,7 +22,7 @@
 <main id="main" tabindex="-1"><p class="wrap">Opening the photographic collection…</p></main>
 <footer><a href="#home">Driftborne &nbsp; / &nbsp; The Archives</a><a href="#exhibitions">All exhibitions ↑</a></footer>
 <dialog aria-label="Full resolution photograph">
- <div class="tools"><button id="prev" aria-label="Previous photograph">←</button><button id="next" aria-label="Next photograph">→</button><span id="caption"></span><a id="original" target="_blank" rel="noopener">Original ↗</a><button id="close" aria-label="Close photograph">×</button></div>
+ <div class="tools"><button id="prev" aria-label="Previous photograph">←</button><button id="next" aria-label="Next photograph">→</button><span aria-live="polite" id="caption"></span><a id="original" target="_blank" rel="noopener">Original ↗</a><button id="mo-zoom" aria-pressed="false" hidden>Zoom</button><button id="close" aria-label="Close photograph">×</button></div>
  <div id="viewer"><img alt=""></div>
 </dialog>
 </body></html>

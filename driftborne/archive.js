@@ -54,6 +54,8 @@ function home(){
     <div class="wrap"><div class="tag">Driftborne &nbsp; / &nbsp; Development museum</div>
       <h1>The Archives</h1><p>A photographic history of a universe in the making, from the storms below to the stations above.</p>
       ${action('observatory','Enter the Observatory')}
+      <a class="mo-feature" href="#monolith"><img src="${thumb(monolith.cover)}" alt="">
+        <span><small>Featured · ${monolith.operation}</small>${monolith.title} ↗</span></a>
     </div>
     <div class="credit"><span>${world(type,42).name}<small>${families[type][0]} &nbsp; · &nbsp; Seed 42</small></span>
     <button data-slide="-1" aria-label="Previous featured world">←</button><button data-slide="1" aria-label="Next featured world">→</button></div>
@@ -180,7 +182,265 @@ function mountClouds(e,t) {
   $('#cuts').onchange = crop
   crop()
 }
+// The Art of Survival shares the Archives catalogue, routes, viewer and allowlisted media.
+const chapters = [
+  ['opening','The Art of Survival'], ['origins','A fragmented universe'], ['visions','Two visions'],
+  ['airframe','Airframe'], ['construction','Building a station'], ['inhabitants','Machines and inhabitants'],
+  ['command','The command system'], ['lights','When the lights go out'], ['review','Apotheosis'],
+  ['epilogue','One universe']
+]
+const roman = ['Prologue','I','II','III','IV','V','VI','VII','VIII','Epilogue']
+const monolith = exhibits.find(e=>e.id==='monolith')
+const prints = new Map([...monolith.photos,...monolith.history].map(([id,...spec])=>[id,spec]))
+const pairsFor = group => monolith.comparisons.filter(pair=>pair[4]===group)
+let leaveMonolith
+
+function printImage(id, large=false) {
+  const [cap,w,h] = prints.get(id)
+  const responsive = large && w>1600 ? `srcset="${thumb(id)} 1600w, ${url(id)} ${w}w" sizes="100vw"` : ''
+  return `<img width="${w}" height="${h}" style="aspect-ratio:${w}/${h}" ${responsive} ${id==='mo_arrival'?'fetchpriority="high"':'loading="lazy" decoding="async"'} src="${thumb(id)}" alt="${cap}">`
+}
+function printButton(id, label, content='', style='') {
+  const [cap,w,h] = prints.get(id)
+  return `<button class="plate ${style}" data-id="${id}" data-caption="${cap} · ${w} × ${h}" aria-label="${label||cap} · Enlarge${label?' · '+cap:''}">${content}<span>${label||cap}</span></button>`
+}
+const printsOf = (names,style='')=>`<div class="mo-prints ${style}">${names.split(' ').map(k=>printButton('mo_'+k,'',printImage('mo_'+k,k==='farewell'))).join('')}</div>`
+function splitPrint([a,b,left,right,group,subject]){
+  const [,w,h] = prints.get(a)
+  return `<div class="mo-pair" style="--ratio:${w}/${h}">
+    <div class="split">${printImage(b)}${printImage(a)}<i aria-hidden="true"></i>
+      <input type="range" min="0" max="100" value="50" aria-label="${subject}. Reveal ${left} on the left or ${right} on the right" aria-valuetext="50% ${left}, 50% ${right}">
+    </div>
+    <div class="mo-legend">${printButton(a,left)}${printButton(b,right)}</div>
+  </div>`
+}
+function study(group, label) {
+  const pairs=pairsFor(group)
+  return `<div class="mo-study" data-group="${group}" role="group" aria-label="${label}">
+    ${pairs.length>1?`<div class="mo-choices">${pairs.map((p,i)=>`<button type="button" aria-pressed="${i===0}" data-pair="${i}">${p[5]}</button>`).join('')}</div>`:''}
+    <div class="mo-stage" aria-live="polite">${splitPrint(pairs[0])}</div>
+  </div>`
+}
+function chapter(i,headline=chapters[i][1]){
+  return `<section class="mo-part" id="mo-${chapters[i][0]}" tabindex="-1" aria-labelledby="mo-h${i}">
+    <div class="mo-kicker">${i<9?'Chapter ':''}${roman[i]}</div><h2 id="mo-h${i}">${headline}</h2>`
+}
+const swatches = paints=>`<ul class="mo-paints">${paints.map(([color,name])=>`<li><i style="background:#${color}"></i>${name}<small>#${color}</small></li>`).join('')}</ul>`
+
+function survival(e) {
+  return `
+  <div id="mo-opening" class="mo-front" tabindex="-1">
+    ${printImage(e.cover,true)}
+    <div class="mo-cover">
+      <div class="mo-kicker">${e.operation}</div>
+      <h1>The Art of <br><em>Survival</em></h1>
+      <p>${e.subtitle}</p>
+      <div class="mo-door"><a href="#monolith/introduction">Enter exhibition ↓</a><a href="#monolith/film">Watch film · 01:19</a></div>
+    </div>
+    ${printButton(e.cover,'Orbital pass · 4K','','mo-enlarge')}
+  </div>
+  <div class="mo-index" role="navigation" aria-label="Exhibition chapters">
+    <a href="#monolith">Monolith</a>
+    <div class="mo-numbers">${chapters.slice(1).map(([id,title],i)=>`<a href="#monolith/${id}" aria-label="${roman[i+1]} · ${title}" title="${title}">${roman[i+1]}</a>`).join('')}</div>
+    <label><span class="mo-sr">Go to chapter</span><select id="mo-jump">${chapters.map(([id,title],i)=>`<option value="${id}">${i?roman[i]+' · ':''}${title}</option>`).join('')}</select></label>
+    <a href="#monolith/film">Film</a>
+  </div>
+  <div class="mo-lead" id="mo-introduction" tabindex="-1"><p>A door is a few pixels wide. On one side, four people are still breathing. On the other, the air is escaping.</p>
+    <div><div class="mo-kicker">${e.status} · Independent review</div><p>Airframe is Driftborne’s selected artistic direction. ${e.integration}</p></div>
+  </div>
+  ${chapter(1)}
+    <p>Driftborne could already grow a station, send a probe into orbit and put a crew to work. Each system had developed its own way of drawing the world. What would bring them together?</p>
+    <p class="mo-note">Drag the divider or use the arrow keys. Select either label to inspect the full photograph.</p>
+    ${study('origin','Original Driftborne and reviewed Airframe')}
+    <p class="mo-caption">The same generated station at the same instant, in Godot 4.8. Watch the doors as you slide. Every opening stays put.</p>
+    ${printsOf('oldhauler oldmachine olddrone oldprobe','four')}
+    <div class="mo-columns"><h3>One deck, many scales</h3><p>A tiny pixel figure carried a font symbol past a sharply drawn machine. The probe had its own proportions and shading. Purple station windows gave way to teal mission controls. The mismatched edges and scales made it hard to judge the size of a hand, a tool or a door.</p></div>
+  </section>
+  ${chapter(2)}
+    <p>Astra and Claude worked independently from the same starting point. Both began with a question about a wall. What should you see when the roof comes off?</p>
+    <div class="mo-twins"><div><h3>Tideworks <small>Astra</small></h3>
+      <p>A ship built for repair. Light enamel sits in a dark rubber seal. Twin orange tabs tell you where to pull. The same small releases turn up at the probe cradle. Mint readings stand clear of the blue steel.</p>
+      ${swatches([['23323a','Seal'],['485a61','Deck'],['c3c6b7','Enamel'],['f47239','Release'],['6cf3d7','Signal']])}</div>
+      <div><h3>Airframe <small>Claude</small></h3>
+      <p>A pressure vessel in section. Look through the pale lining into a primed frame full of tanks and cable runs. Gold foil faces space. Across a room of muted metal, a pair of orange shoulders gives away the crew.</p>
+      ${swatches([['2a2f30','Carbon'],['96a660','Primer'],['bdbbae','Liner'],['cf9a43','Foil'],['dd6a2c','Suit']])}</div>
+    </div>
+    ${study('visions','The two original Monolith studies')}
+    <p class="mo-caption">Historical studies · Both playable submissions, with the same layout, camera, lighting mode and simulation step. In the quarters, one crew member is asleep.</p>
+    <div class="mo-aside">${study('suits','The two crew designs')}<div><h3>Who’s at the door?</h3>
+      <p>Tideworks gives the figure a broad helmet and a reflective visor. In the pressurised passages of Airframe the crew go bareheaded. You can see the different cuts of their hair.</p>
+      <p class="mo-note">Two details from matching 4K photographs. At the junction, look for the way each suit frames a load of scrap.</p></div></div>
+    <h3>A shift aboard Tideworks</h3>
+    ${printsOf('tidelab tideflight tidealarm','three')}
+    <details><summary>Open the sketchbooks · Six early directions</summary>
+      <p>Astra staged three rooms in Godot. Kiln packed the wall with metalwork. Halo softened the corners. The third study put a replaceable cover over a dark recess.</p>
+      ${printsOf('sketchkiln sketchhalo sketchtideworks','three')}
+      <p>Claude tested three working kits on the same passages. The orange of Cassette and the amber lamps of Sodium lend warmth to the deck. In Airframe, that colour is available for a warning.</p>
+      ${printsOf('cassette sodium airframe','three')}
+    </details>
+  </section>
+  ${chapter(3)}
+    <p>The owner chose Airframe. Its construction made sense from the hull down to a hinge. A common set of Blender models carried the same materials into the machines, the spacecraft and their portraits. Even the command windows looked built for this vessel.</p>
+    ${printsOf('section','wide')}
+    <div class="mo-columns"><h3>Seven materials <br>and signals</h3><p>Follow the gold edge. It stops where two rooms share a wall. Behind the foil, olive ribs carry the load. A pale liner faces the crew. The brightest painted line on the floor is a way home.</p></div>
+    ${swatches([['96a660','Olive primer'],['bdbbae','Pressure liner'],['cf9a43','Thermal foil'],['2a2f30','Composite'],['b4b8b6','Machined metal'],['dd6a2c','Crew orange'],['c7d17c','Guidance']])}
+    <p class="mo-caption">Paint samples before lighting. The lamp, viewing angle and finish change what reaches the eye.</p>
+    <div class="mo-film" id="mo-film" tabindex="-1">
+      <div class="mo-kicker">Exhibition film · 01:19 · Silent</div><h3>One shift</h3>
+      <video controls playsinline muted preload="none" aria-label="${e.video[2]}" poster="${thumb(e.video[1])}"><source type="video/mp4" src="media/${e.video[0]}.mp4"></video>
+      <div class="mo-cues">${[[0,'Approach'],[8,'Crew'],[19,'Build'],[33,'Command'],[44,'Launch'],[49.5,'Breach'],[63,'Blackout'],[71,'Pull back']].map(([t,name])=>`<button data-seek="${t}">${name}</button>`).join('')}</div>
+      <p class="mo-caption">Twelve separate takes from the reviewed game. The camera follows scripted paths. Construction runs at 32× from 00:22, then 24× from 00:28 to 00:33. All other shots run at normal speed.</p>
+      <div class="mo-still">${printButton(e.video[1],'Open film poster · 4K')}</div>
+      <details><summary>Film description</summary><p>The camera closes in on a lit passage. A worker carries scrap past a workshop. Machines start up. A room takes shape beyond the wall. The mission planner opens a contact report. A probe leaves its clamps. A corridor turns red as the hull opens. White sparks mark the repair. Lamps fall to amber and go out. The camera pulls back until the crew disappear into the floor plan.</p></details>
+    </div>
+  </section>
+  ${chapter(4,'Manufactured, cell by cell')}
+    <p>Every station here began as a different floor plan. The simulation decides where a person can stand and which walls hold air. Artists supply the parts and the rules for joining them. Extend a room or open a door and the station assembles its new edges on the spot.</p>
+    ${printsOf('cluster ring cross spine','two')}
+    <div class="mo-columns"><h3>How a wall <br>turns a corner</h3><div>
+      <p>Each quarter of a wall cell looks at the two neighbours beside it and the diagonal between them. Eleven shapes, rotated to fit, cover straight runs, corners and junctions. Pipes meet at hubs. Thick walls have room for tanks.</p>
+      <p>Two sets of texture sheets, called atlases, store the paint and surface finish of these parts. As a lamp moves, the game reads the direction and roughness of each surface. A pipe catches a highlight while a rubber seal stays dull. In engineering, open grates break up the tread plate. Across the passage, warm panels line the bunks.</p>
+    </div></div>
+    <div class="mo-aside">${study('density','Texture density study')}<div><div class="mo-kicker">Specimen · Battery</div><h3>Count the bolts</h3>
+      <p>One cell still measures 32 game units across. A texel is a point in the painted image. At 32 texels the treads blur. At 128 the fasteners resolve. Doubling that again costs four times the texture memory for a small gain in the bolt slots.</p>
+      <p class="mo-note">Original Airframe test crops. The final kit uses 128 texels per cell for structure and 256 for people, drones and loose objects.</p></div></div>
+    <h3>A new room opens</h3><p>A rectangular order goes out. Drones carry plate to the rim, finish the floor and open the new space to the crew. The wall rules run again each time the footprint changes.</p>
+    ${study('build','A sandbox construction order')}
+    ${printsOf('raise lay','two')}
+    <p class="mo-caption">Intermediate stages of the same order. The sandbox was stocked for the build.</p>
+  </section>
+  ${chapter(5)}
+    <p>At ordinary zoom a person occupies less than half the width of one cell. Find the orange shoulders. Then look at what those hands can carry.</p>
+    ${printsOf('full','wide')}
+    ${printsOf('walk haul install pilot eat work','six')}
+    <p class="mo-caption">Six moments from the crew’s working day. The stride follows distance travelled. A carried part sits between the hands.</p>
+    <div class="mo-columns"><h3>The machine shop</h3><p>Everything is drawn straight down. A rim overlaps a housing. A dark seam sets the housing above its skid. That small shadow gives a sense of height without hiding the deck behind the machine.</p></div>
+    ${printsOf('fabricator refinery life_support battery cargo nutrient_processor solar bed probe_bay construction_bay park drone','four')}
+    <div class="mo-aside">${study('kit','Probe fitting')}<div><div class="mo-kicker">Flight hardware</div><h3>From clamp to orbit</h3>
+    <p>Look inside the cradle. Modules fill sockets on the probe. The same instruments rotate with it in flight. The warning mark on a damaged craft stays upright.</p>
+    ${printsOf('damage depart','two')}</div></div>
+    ${printsOf('flying','wide')}
+    <p class="mo-caption">The fitting study stages the equipment and damage. The departure follows a launch order in the game.</p>
+  </section>
+  ${chapter(6)}
+    <p>On the deck, chartreuse leads you through a passage. At the console, it tells you where the next keypress will land. One generated theme gives the title, toolbars and flight planner a common vocabulary.</p>
+    ${study('command','Interface before and after')}
+    <p class="mo-caption">Original and reviewed interfaces at 2560 × 1440. Each pair opens the same screen. The title artwork and panel layouts change with the design.</p>
+    <h3>From an order to a record</h3><p>Choose a bay in the fleet list. The planner lists travel time and energy for each destination, then puts two prospects side by side. Once a probe returns, its flight record stays in the archive.</p>
+    ${printsOf('fleet intel oracle archive','two')}
+    <div class="mo-columns"><h3>Eight ways to <br>say “breach”</h3><p>A short task line had to fit beside a name and a number. IBM Plex Sans Condensed was the narrowest face that could also spell the crew’s names and set O₂. Its partner Plex Mono keeps the digits still as the clock runs.</p></div>
+    ${printsOf('type-comparison lab-icons','two')}
+    <p class="mo-caption">The type trial included Plex, Rajdhani, Barlow, Saira, Inter, Space Grotesk, B612 and Xolonium. The icon study shows how tools and warnings keep their outlines at several sizes.</p>
+    <details><summary>Inside the interface · Parts, portraits and alerts</summary>
+      <p>The same models supply the pictures on equipment lists and the objects on the deck. A common set of rows, meters and buttons carries the labels through each window. A triangle asks for attention. An octagon means act now.</p>
+      ${printsOf('lab-pictures tools recipes lab-controls notice','two')}
+    </details>
+  </section>
+  ${chapter(7)}
+    <p>The first sign is a change in the pools of light. The next is a line of red running down one corridor.</p>
+    ${study('alarm','Full power and emergency lighting')}
+    <p class="mo-caption">R-HRC · A break in the path and an octagon point to the hole. When the main lights fail, the thin guidance strip still traces the turn.</p>
+    ${printsOf('watch oxygen','two')}
+    <h3>Five states of the same grid</h3><p>Follow the lamps from normal power through two stages of load shedding. A breach opens in the depleted station. The batteries empty while the alarm is still active.</p>
+    ${study('power','R-HRC and Classic lighting at ordinary zoom')}
+    <p class="mo-caption">Same camera at 1×. R-HRC carries light across nearby surfaces. Classic draws simpler pools from the same lamp positions. The breach advances the scene by twenty steps in both runs.</p>
+    <h3>On the far side</h3>
+    ${study('orbit','Exterior illumination at two orbital positions')}
+    <p class="mo-caption">One bay at two staged positions in the same orbit. The planet cuts off direct sunlight. The lamps inside are still on.</p>
+  </section>
+  ${chapter(8)}
+    <p>After the selection, Astra returned as an independent reviewer. The smallest changes mattered most in the dark.</p>
+    <div class="mo-aside">${study('crew','Crew readability before and after review')}<div><h3>Read the person</h3>
+      <p>Nova Walters is sleeping. The new row names the need, gives her sleep reading as 42% and adds a caution triangle. All four people still fit, at a cost of 59 display pixels.</p>
+      <p class="mo-note">First Airframe and Apotheosis · Same crew, same instant. These crops keep the panel anchored at the bottom.</p></div></div>
+    <div class="mo-aside">${study('beam','Classic flashlight before and after review')}<div><h3>Light the way</h3>
+      <p>The torch was on in both photographs. Raising the light source by one cell let its cone reach the textured deck. The walls remain dark.</p>
+      <p class="mo-note">Classic · Paused at 4× with identical light energy. The correction affects this lighting mode.</p></div></div>
+    <h3>One press of Enter</h3><p>Focus the first crew card and press Enter. The highlight confirms the selection in the reviewed version. Keyboard focus also brings off-screen rows into view.</p>
+    ${study('enter','Selection after pressing Enter')}
+    <h3>Where the wall was</h3>
+    ${study('patch','An intact, broken and patched wall')}
+    <p class="mo-caption">Three stages in the reviewed build. The drill triggers a breach and a repair. Pressure tape marks a seal. The review also corrected a later case, when rebuilding the room removed the wall but left its tape behind.</p>
+    <div class="mo-proof"><h3>What the review established</h3>
+      <p>All 47 regression checks and all 23 simulation checks passed. The survey covered 120 generated stations and 100 altered ones. The interface was checked at five display sizes from 1080p through 4K.</p>
+      <p>The new textures used about 26 MiB more memory. The menu took an extra 337 ms to appear. On a Massive station, median CPU time rose by about 0.063 ms per frame.</p>
+      <p class="mo-note">Two checkpoint defects predate Monolith and remain open separately. These results cover the reviewed build.</p>
+      <details><summary>Measurement conditions and limits</summary>
+        ${table(e.measurements).replace('<div class="table">','<div class="table" tabindex="0" role="region" aria-label="Measured costs on a single RTX 4070">')}
+        <p>Windows 11 · Core i5-14600KF · RTX 4070 · Godot 4.8 · Vulkan Forward+ · 2560 × 1440 · VSync off. The review compared three warm runs, each with 120 settling frames and 1,200 measured frames. Menu timing used six launches. Figures in the table are rounded. The CPU difference uses unrounded samples.</p>
+        <p>These observations describe one computer. A second GPU and a standalone Windows executable remain untested. The review did not establish reliable continuation in every case.</p>
+      </details>
+      <details><summary>Photography, credits and related exhibitions</summary>
+        <p>Driftborne · Tideworks by Astra. Airframe by Claude. Independent review, exhibition and film edit by Astra. The film revisits Claude’s camera paths with fresh recordings from Apotheosis. All photographs come from Godot 4.8. The colour strips are design samples.</p>
+        <p>The original and redesigned gameplay comparisons share a generated layout, initial supplies, camera and lighting mode at step 900. The two independent submissions share those settings too. The title screen has no active station. Activity, flight, construction and lighting studies use separate runs. The early design rooms and interface specimens are labelled studies.</p>
+        <p>The Archives presents the original game in historical screenshots. Earlier sprite authorship is incompletely documented. No source artwork or fonts are distributed here. IBM Plex © IBM Corp., Barlow © The Barlow Project Authors and Xolonium © Severin Meyer appear in the work under the SIL Open Font License 1.1.</p>
+        <div class="mo-related">${e.links.map(([text,href])=>link(href.split('#')[1],text)).join('')}</div>
+      </details>
+    </div>
+  </section>
+  ${chapter(9)}
+    <p>From here you can barely make out the station.<br>Inside, somebody is still walking the length of that corridor.</p>
+    ${printsOf('farewell','wide last')}
+  </section>`
+}
+
+
+function jumpMonolith(kind){
+  const valid = chapters.some(c=>c[0]===kind) || kind==='film' || kind==='introduction'
+  const node=document.getElementById('mo-'+(valid?kind:'opening'))
+  if(!valid || kind==='opening') {
+    window.scrollTo(0,0)
+    main.focus({preventScroll:true})
+  } else {
+    node.focus({preventScroll:true})
+    node.scrollIntoView({block:'start'})
+  }
+}
+function mountMonolith() {
+  const panel=$('.monolith')
+  const jump=$('#mo-jump')
+  const film=$('.mo-film video')
+  const rail=[...panel.querySelectorAll('.mo-numbers a')]
+  const parts=[...panel.querySelectorAll('.mo-part')]
+  const selectors=panel.querySelectorAll('.mo-choices button')
+  for(const button of selectors) button.onclick=()=>{
+    const parent=button.closest('.mo-study')
+    for(const choice of parent.querySelectorAll('.mo-choices button')) choice.setAttribute('aria-pressed',String(choice===button))
+    const entry=pairsFor(parent.dataset.group)[button.dataset.pair]
+    parent.querySelector('.mo-stage').innerHTML=splitPrint(entry)
+  }
+  for(const btn of panel.querySelectorAll('[data-seek]')) btn.onclick=()=>{
+    film.currentTime=Number(btn.dataset.seek)
+    film.play().catch(()=>film.focus())
+  }
+  jump.onchange=()=> {
+    const target='#monolith/'+jump.value
+    if(location.hash===target) jumpMonolith(jump.value)
+    else location.hash=target
+  }
+  let previous=-1
+  const mark=()=>{
+    let n=parts.filter(el=>el.getBoundingClientRect().top<=Math.max(130,innerHeight*.28)).length
+    if(window.innerHeight+scrollY>=document.documentElement.scrollHeight-4) n=parts.length
+    if(previous===n)return
+    previous=n
+    jump.value=chapters[n][0]
+    rail.forEach((a,i)=>i===n-1?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+  }
+  addEventListener('scroll',mark,{passive:true})
+  addEventListener('resize',mark)
+  mark()
+  leaveMonolith=()=>{
+    removeEventListener('scroll',mark)
+    removeEventListener('resize',mark)
+    film.pause()
+    leaveMonolith=null
+  }
+}
+
+
 function room(e,t){
+  if(e===monolith) return survival(e)
   if(e.clouds) return clouds(e,t)
   const c = e.comparisons
   const feature = ['observatory','engineering'].includes(e.id)?action('cumulus/'+(t in difficult?t:'ocean'),'Cumulus · Inside the eyewall')+action('zenith','Zenith · Two skies, one storm'):''
@@ -198,15 +458,32 @@ function render(){
   const [page,kind] = location.hash.slice(1).split('/')
   const e = exhibits.find(x=>x.id===page)
   const t = Object.hasOwn(page==='observatory'?families:difficult,kind)?kind:'ocean'
+  const isShow=e===monolith
+  if(leaveMonolith){
+    if(isShow){
+      $('#menu').open=false
+      dialog.close()
+      return jumpMonolith(kind)
+    }
+    leaveMonolith()
+  }
+  document.body.classList.toggle('mo-room',isShow)
+  $('#mo-zoom').hidden=!isShow
+  $('#viewer').tabIndex=isShow?0:-1
   const section = page==='evolution'?evolution(t):e?room(e,t):''
   const next = exhibits[(exhibits.indexOf(e)+1)%exhibits.length]
   document.title = 'Driftborne — '+(e?.title||(page==='evolution'?'The evolution of worlds':'The Archives'))
   $('#menu').open = false
   dialog.close()
-  main.innerHTML = section?`<article class="wrap">${section}<div class="end">${link('exhibitions','All exhibitions')}${link(next.id,'Next · '+next.title)}</div></article>`:home()
+  main.innerHTML = section?`<article class="wrap${isShow?' monolith':''}">${section}<div class="end">${link('exhibitions','All exhibitions')}${link(next.id,'Next · '+next.title)}</div></article>`:home()
   if(page==='evolution'){
     refresh(t,true)
     $('.controls').onchange = ev=>refresh(t,ev.target.id==='seed')
+  }
+  if(isShow){
+    mountMonolith()
+    jumpMonolith(kind)
+    return
   }
   if(e?.clouds) mountClouds(e,t)
   if(e?.comparisons) $('#study').onchange = ev=>$('#studyview').innerHTML=compare(e.comparisons[ev.target.value])
@@ -219,12 +496,21 @@ function show(index){
   const button = photos[current]
   const image = $('#viewer img')
   image.classList.remove('zoom')
+  $('#mo-zoom').setAttribute('aria-pressed','false')
+  $('#viewer').scrollTo(0,0)
   image.src = $('#original').href = url(button.dataset.id)
-  $('#caption').textContent = image.alt = button.textContent
+  $('#caption').textContent = image.alt = button.dataset.caption||button.textContent
   if(!dialog.open) dialog.showModal()
 }
 main.oninput = ev=>{
-  if(ev.target.type==='range') ev.target.parentElement.style.setProperty('--cut',ev.target.value+'%')
+  if(ev.target.type!=='range') return
+  ev.target.parentElement.style.setProperty('--cut',ev.target.value+'%')
+  const group=ev.target.closest('.mo-study')
+  if(group){
+    const labels=group.querySelectorAll('.mo-legend span')
+    const pct=Number(ev.target.value)
+    ev.target.setAttribute('aria-valuetext',pct+'% '+labels[0].textContent+', '+(100-pct)+'% '+labels[1].textContent)
+  }
 }
 main.onclick = ev=>{
   const button = ev.target.closest('button')
@@ -241,8 +527,14 @@ main.onclick = ev=>{
 $('#close').onclick = ()=>dialog.close()
 $('#prev').onclick = ()=>show(current-1)
 $('#next').onclick = ()=>show(current+1)
-$('#viewer img').onclick = ev=>ev.target.classList.toggle('zoom')
+$('#mo-zoom').onclick = $('#viewer img').onclick = ()=>{
+  const zoom=$('#viewer img').classList.toggle('zoom')
+  $('#mo-zoom').setAttribute('aria-pressed',String(zoom))
+  const port=$('#viewer')
+  port.scrollTo((port.scrollWidth-port.clientWidth)/2,(port.scrollHeight-port.clientHeight)/2)
+}
 dialog.onkeydown = ev=>{
+  if(ev.target.id==='viewer' && $('#viewer img').classList.contains('zoom')) return
   if(ev.key==='ArrowRight') show(current+1)
   if(ev.key==='ArrowLeft') show(current-1)
 }
