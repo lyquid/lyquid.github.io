@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Blast Corpses: Operation Atlas</title>
+<meta name="description" content="A demolition campaign on a planet. The film, a whole mission in one take, the screens before and after, and the measurements.">
+<meta property="og:title" content="Blast Corpses: Operation Atlas">
+<meta property="og:description" content="Turn the planet, choose an operation, save the carrier, and a new route burns across the ground.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lyquid.github.io/blast-corpses/atlas/">
+<meta property="og:image" content="https://lyquid.github.io/blast-corpses/atlas/media/title_now.jpg">
+<meta property="og:image:alt" content="The title of the game beside a large planet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fda832' d='M16 0L30 8V24L16 32L2 24V8z'/%3E%3Cpath fill='%230a0906' d='M17.7 18.9L21 24.7A10 10 0 0 1 11 24.7L14.3 18.9A3.4 3.4 0 0 0 17.7 18.9zM12.6 16L6 16A10 10 0 0 1 11 7.3L14.3 13.1A3.4 3.4 0 0 0 12.6 16zM17.7 13.1L21 7.3A10 10 0 0 1 26 16L19.4 16A3.4 3.4 0 0 0 17.7 13.1z'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%230a0906'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Stencil;src:url(fonts/SairaStencilOne-Regular.ttf);font-display:swap}
+@font-face{font-family:Label;src:url(fonts/BarlowCondensed-Bold.ttf);font-weight:700;font-display:swap}
+:root{
+  --space:#000; --glass:#0b1519; --raised:#16262d; --edge:#3c5f69; --hair:#1f333b;
+  --bone:#efe8d8; --quiet:#a4b2b7; --amber:#fda832; --beam:#8bdff6; --bar:#2aa3b5;
+  --side:clamp(1rem,4vw,4.5rem); --cut:22px;
+  --column:calc((100% - 1760px)/2 + var(--side));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--space);color:var(--quiet);font:17px/1.55 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,figure,dl,dd{margin:0;padding:0}
+h1,h2,h3{color:var(--bone);font-family:Stencil,Impact,sans-serif;font-weight:400;text-transform:uppercase}
+h2{display:flex;align-items:center;gap:1.2rem;font-size:clamp(2.1rem,4.6vw,4rem);line-height:1;letter-spacing:.015em}
+h2::after{content:"";flex:1;height:1px;background:var(--edge)}
+h3{font-size:clamp(1.35rem,2vw,1.8rem);line-height:1.1;letter-spacing:.02em}
+b,strong{color:var(--bone);font-weight:600}
+a{color:var(--beam)}
+img,video{display:block;width:100%;height:auto;background:#000}
+:focus-visible{outline:2px solid var(--beam);outline-offset:3px}
+
+.hero{position:relative;min-height:min(100vh,56vw);display:flex;flex-direction:column;justify-content:flex-end;
+  padding:var(--side) max(var(--side),min(8vw,var(--column)));background:url(media/hero.jpg) center/cover no-repeat;
+  isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#000c 0,#0000 48%),linear-gradient(0deg,#000 0,#0000 30%)}
+.hero .game a{color:inherit;text-decoration:none}
+.hero .game a:hover{color:var(--bone)}
+.hero h1{font-size:clamp(4.6rem,15.5vw,16rem);line-height:.82;letter-spacing:.005em;margin-left:-.04em}
+.hero h1 span{display:block;font-size:.37em;line-height:1.15;letter-spacing:.02em}
+.hero .game{color:var(--amber);font:700 clamp(1.1rem,1.7vw,1.6rem)/1 Label,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hero .motto{margin-top:1.4rem;color:var(--bone);font-size:clamp(1.1rem,1.7vw,1.5rem);line-height:1.3}
+
+nav{position:sticky;top:0;z-index:5;display:flex;gap:clamp(1rem,2.4vw,2.4rem);overflow-x:auto;
+  padding:0 max(var(--side),var(--column));background:#000000e6;border-block:1px solid var(--hair);scrollbar-width:none}
+nav a{padding:.9rem 0;color:var(--quiet);text-decoration:none;white-space:nowrap;font:700 1.05rem/1 Label,sans-serif;
+  letter-spacing:.06em;text-transform:uppercase}
+nav a:hover{color:var(--beam)}
+
+section{padding:clamp(3.5rem,8vw,8rem) var(--side) 0;max-width:1760px;margin:auto}
+section p{max-width:66ch}
+h2+p,h3+p{margin:1.1rem 0 2rem;font-size:1.06rem}
+section h3{margin-top:clamp(3rem,6vw,5.5rem)}
+h3+*{margin-top:1.4rem}
+figcaption{margin-top:.8rem;max-width:66ch;font-size:1rem}
+
+.frame{position:relative;padding:1px;background:var(--edge);overflow:hidden;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.frame::before{content:"";position:absolute;z-index:2;top:0;left:0;width:20px;height:20px;pointer-events:none;
+  border:solid var(--beam);border-width:2px 0 0 2px}
+.frame::after{content:"";position:absolute;z-index:2;top:0;right:0;width:var(--cut);height:var(--cut);pointer-events:none;
+  background:linear-gradient(to top right,#0000 calc(50% - 1px),var(--edge) calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px))}
+
+.switch{display:flex;flex-wrap:wrap;gap:6px}
+button{appearance:none;cursor:pointer;border:1px solid var(--edge);background:var(--glass);color:var(--quiet);
+  padding:.66rem 1rem;font:700 1.02rem/1 Label,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+button:hover{color:var(--bone);background:var(--raised)}
+button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#0a0906}
+button span{margin-left:.6em;color:var(--edge);font-variant-numeric:tabular-nums}
+.chapters{margin-top:1rem}
+.chapters button span{color:#7f949b}
+
+.stage .plate{position:relative;overflow:hidden}
+.stage .plate img+img{position:absolute;inset:0;animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0}}
+.stage .switch{margin-top:1.1rem}
+.stage figcaption{min-height:4.7em}
+
+.pairs,.clips{display:grid;gap:clamp(1.6rem,3vw,3rem)}
+.slider .old{position:absolute;inset:1px;width:calc(100% - 2px);clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.slider i{position:absolute;top:0;bottom:0;left:var(--at);width:2px;margin-left:-1px;background:var(--beam)}
+.slider input{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.slider:focus-within{background:var(--beam)}
+.tags{display:flex;justify-content:space-between;margin-top:.7rem}
+.tags span,.twin span{color:var(--bone);font:700 .98rem/1 Label,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+
+.twins{display:grid;gap:clamp(2.4rem,4vw,3.6rem);margin-top:clamp(2.4rem,4vw,3.6rem)}
+.twin>div{display:grid;gap:1rem 1.6rem}
+.twin span{display:block;margin-bottom:.6rem}
+.twin .before span{color:var(--quiet)}
+
+.marks{display:grid;gap:1.4rem 2.4rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));list-style:none}
+.marks li{display:flex;gap:1.1rem;align-items:center}
+.marks img{flex:none;width:112px;height:112px;border-radius:50%}
+.marks b{display:block}
+
+table{border-collapse:collapse;width:100%;font-size:.97rem}
+th,td{padding:.6rem 1.2rem .6rem 0;text-align:left;vertical-align:top;border-top:1px solid var(--hair)}
+thead th{border-top:0;color:var(--quiet);font-weight:600}
+tbody th{color:var(--bone);font-weight:600}
+.figures{font-variant-numeric:tabular-nums}
+.figures td,.figures thead th:nth-child(n+2){text-align:right;white-space:nowrap}
+.figures thead th{white-space:normal;min-width:5.6em}
+.scroll{overflow-x:auto}
+
+.plan{margin-top:2rem;padding:clamp(1rem,2.4vw,2rem);background:var(--glass)}
+.plan svg{display:block;width:100%;height:auto}
+.arrows{position:absolute;width:0;height:0}
+.plan .box{fill:var(--raised);stroke:var(--edge)}
+.plan .part{fill:var(--beam)}
+.plan .plain{fill:none;stroke:var(--edge)}
+.plan .what{fill:var(--bone);font-size:17px;font-weight:600}
+.plan .sub{fill:var(--quiet);font-size:14px}
+.plan .way{fill:none;stroke:var(--amber);stroke-width:2}
+.plan .feed{fill:none;stroke:var(--edge);stroke-width:2}
+.plan .node{fill:var(--amber);stroke:var(--glass);stroke-width:4;paint-order:stroke}
+.graphs{display:grid;gap:1.6rem}
+.graphs .plan{margin-top:0}
+.graphs svg{max-width:600px;margin:auto}
+.graphs figcaption{color:var(--bone);font-weight:600;margin:0 0 .4rem}
+
+.tiles{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--hair);border:1px solid var(--hair)}
+.tiles div{padding:1.2rem 1.3rem;background:var(--glass)}
+.tiles dt{font-size:.97rem}
+.tiles dd{color:var(--bone);font-size:2.5rem;font-weight:600;line-height:1.25}
+.tiles small{display:block;color:var(--quiet);font-size:.88rem;font-weight:400;line-height:1.4}
+
+.chart{position:relative;max-width:1080px;margin-top:2.6rem;padding:1.5rem clamp(.8rem,2vw,1.8rem) 1rem;background:var(--glass)}
+.chart h4{margin:0;color:var(--bone);font-size:1.12rem;font-weight:600}
+.chart h4+p{margin:.15rem 0 1.1rem;font-size:.97rem}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font-size:14px;fill:var(--quiet)}
+.chart .name{text-anchor:end;fill:var(--bone)}
+.chart .narrow .name{text-anchor:start;stroke:var(--glass);stroke-width:4;paint-order:stroke}
+.chart svg:focus:not(:focus-visible){outline:none}
+.chart .value{fill:var(--bone);font-weight:600}
+.chart .tick{text-anchor:middle;font-variant-numeric:tabular-nums}
+.chart .side{text-anchor:end;font-variant-numeric:tabular-nums}
+.chart .grid{stroke:var(--hair)}
+.chart .goal{stroke:var(--quiet);stroke-width:1.5;stroke-dasharray:6 4}
+.chart .bar{fill:var(--bar)}
+.chart .hit,.chart .slot{fill:transparent}
+.chart .row{outline:none}
+.chart .row:hover .hit,.chart .row:focus .hit{fill:#ffffff0d}
+.chart .row:hover .bar,.chart .row:focus .bar{fill:#4fbccd}
+.chart .line{fill:none;stroke:var(--bar);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .dot{fill:var(--bar);stroke:var(--glass);stroke-width:2;pointer-events:none}
+.chart .cross{stroke:var(--quiet);pointer-events:none}
+.tip{position:absolute;z-index:3;pointer-events:none;width:270px;padding:.8rem 1rem;background:#000;
+  border:1px solid var(--edge);font-size:.92rem;visibility:hidden}
+.tip strong{display:block;margin-bottom:.35rem}
+.tip div{display:flex;justify-content:space-between;gap:1rem}
+.tip span+span{color:var(--bone);font-weight:600;font-variant-numeric:tabular-nums}
+details{max-width:1080px;margin-top:.9rem}
+summary{cursor:pointer;color:var(--beam)}
+details .scroll{margin-top:1rem}
+
+.limits{margin-top:1.2rem;padding-left:1.1rem;max-width:80ch}
+.limits li{margin:.55rem 0}
+footer{margin-top:clamp(4rem,9vw,9rem);padding:2.4rem max(var(--side),var(--column)) 3rem;
+  border-top:1px solid var(--hair)}
+footer p{max-width:96ch;margin:.5rem 0;font-size:.95rem}
+
+svg.narrow{display:none!important}
+@media(min-width:900px){
+  .clips.two{grid-template-columns:1fr 1fr}
+  .twin>div{grid-template-columns:1fr 1fr}
+  .graphs{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  .hero{min-height:min(92vh,180vw);background-position:46% center}
+  .hero::before{background:linear-gradient(0deg,#000 8%,#0000 62%)}
+  svg.wide{display:none!important}
+  svg.narrow{display:block!important}
+  .figures{font-size:.88rem}
+  .figures th,.figures td{padding-right:.6rem}
+  .figures thead th:nth-child(n){min-width:0;white-space:normal;vertical-align:bottom}
+  .plan .narrow .what{font-size:16px}
+  .plan .narrow .sub{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage .plate img+img{animation:none}}
+</style>
+
+<header class="hero">
+<p class="game"><a href="https://lyquid.github.io/blast-corpses/">Blast Corpses</a></p>
+<h1><span>Operation</span>Atlas</h1>
+<p class="motto">The world is your battlefield.</p>
+</header>
+<nav aria-label="Parts of the exhibition">
+<a href="#film">Film</a><a href="#world">World</a><a href="#network">Network</a><a href="#briefing">Briefing</a>
+<a href="#arsenal">Arsenal</a><a href="#interface">Interface</a><a href="#controller">Controller</a>
+<a href="#system">How it works</a><a href="#numbers">Measurements</a>
+</nav>
+
+<main>
+<section id="film">
+<h2>The film</h2>
+<p><b>Contains flashing light.</b> Every picture comes from the packaged game. The interface is hidden in the first
+and last shots. The music was made for this film, and all other sounds are from the game.</p>
+<div class="frame"><video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/film.mp4"
+ width="1280" height="720" aria-label="Showcase film of Operation Atlas"></video></div>
+
+<h3>One take</h3>
+<p>From the start of the game to the next operation without a cut. Keys, mouse and driving follow a written plan.
+The game is the normal package.</p>
+<div class="frame"><video id="take" controls playsinline preload="none" poster="media/demonstration.jpg"
+ src="media/demonstration.mp4" width="1280" height="720"
+ aria-label="Continuous demonstration from the title to the next operation"></video></div>
+<div class="switch chapters" role="group" aria-label="Moments of the take"><button type="button" data-at="0.6">Title<span>0:00</span></button><button type="button" data-at="4.0">Globe<span>0:04</span></button><button type="button" data-at="14.2">Choosing<span>0:14</span></button><button type="button" data-at="18.8">Briefing<span>0:18</span></button><button type="button" data-at="22.6">Deployment<span>0:22</span></button><button type="button" data-at="26.0">Rescue<span>0:26</span></button><button type="button" data-at="94.0">Delivered<span>1:34</span></button><button type="button" data-at="97.8">Results<span>1:37</span></button><button type="button" data-at="101.6">New route<span>1:41</span></button></div>
+</section>
+
+<section id="world">
+<h2>The world</h2>
+<p>The planet is invented. It resembles Earth, and land dominates the picture. Three directions were rendered in the
+engine with the same planet and the same camera before one look was built from them.</p>
+
+<figure class="stage"><div class="plate"><img src="media/directions_orbital.jpg" width="1600"
+ height="900" loading="lazy" alt="Orbital photography"></div>
+<div class="switch" role="group" aria-label="Direction"><button type="button" data-src="media/directions_orbital.jpg" data-text="Natural colours, a soft line between day and night, warm city lights. The most beautiful of the three, but nothing in it belongs to an interface. Markers would look pasted onto a photograph." aria-pressed="true">Orbital photography</button><button type="button" data-src="media/directions_tactical.jpg" data-text="Land engraved as pale lines on a dark sea, with a grid of longitudes. The easiest to read, but cold, and the world stops being a place." aria-pressed="false">Tactical chart</button><button type="button" data-src="media/directions_disaster.jpg" data-text="Fire fronts and red zones over a burnt world. The strongest story, but it hides the land and tires quickly." aria-pressed="false">Disaster intelligence</button><button type="button" data-src="media/directions_game.jpg" data-text="The ground comes from the first, the lines from the second, and only the colour of danger from the third. The planet is a projection now: contours on the sea and the night side, a scan that runs around it, and an edge that glows." aria-pressed="false">In the game</button></div>
+<figcaption aria-live="polite">Natural colours, a soft line between day and night, warm city lights. The most beautiful of the three, but nothing in it belongs to an interface. Markers would look pasted onto a photograph.</figcaption></figure>
+<h3>Forty-eight worlds</h3>
+<p>So many were painted in a small size. The marked one was chosen and finished.</p>
+<img src="media/worlds.jpg" width="2016" height="672" loading="lazy"
+ alt="Forty-eight small globes with different continents. One of them is marked with a ring.">
+</section>
+
+<section id="network">
+<h2>The network</h2>
+<p>Every operation stands at its place on the ground, and the lines between them come from the data of the campaign.
+Shape and symbol say what a marker is, so colour is never the only sign.</p>
+<ul class="marks"><li><img src="media/mark_open.jpg" width="160" height="160" loading="lazy" alt=""><div><b>Open carrier operation</b>Hexagon with a trefoil, bright. Rings spread on the ground until it is done.</div></li><li><img src="media/mark_done.jpg" width="160" height="160" loading="lazy" alt=""><div><b>Completed</b>The same hexagon, dark with a pale outline and the medal.</div></li><li><img src="media/mark_training.jpg" width="160" height="160" loading="lazy" alt=""><div><b>Training</b>Triangle with a wheel.</div></li><li><img src="media/mark_bonus.jpg" width="160" height="160" loading="lazy" alt=""><div><b>Bonus challenge</b>Diamond with a star. No level uses it yet, so this one comes from development data.</div></li><li><img src="media/mark_locked.jpg" width="160" height="160" loading="lazy" alt=""><div><b>Known, still closed</b>A lock. The briefing says what has to happen first.</div></li><li><img src="media/mark_signal.jpg" width="160" height="160" loading="lazy" alt=""><div><b>Unknown signal</b>A sender without a name. Operations that nobody has heard of yet show nothing at all.</div></li></ul>
+<h3>How a campaign grows</h3>
+
+<figure class="stage"><div class="plate"><img src="media/states_new.jpg" width="1600"
+ height="900" loading="lazy" alt="New campaign"></div>
+<div class="switch" role="group" aria-label="State of the campaign"><button type="button" data-src="media/states_new.jpg" data-text="Cinder Quay and The Playground are open. Ironveil Foundry shows its name behind a lock, and Ashfall District is a signal without a name." aria-pressed="true">New campaign</button><button type="button" data-src="media/states_first.jpg" data-text="Cinder Quay carries its medal. The line to Ironveil Foundry burns, and the lock is gone." aria-pressed="false">One carrier saved</button><button type="button" data-src="media/states_second.jpg" data-text="The signal has a name. Two lines lead to Ashfall District, and the one between the finished operations has turned pale." aria-pressed="false">Two carriers saved</button><button type="button" data-src="media/states_all.jpg" data-text="The ring between the three operations is closed. Medals stay on their markers." aria-pressed="false">Every carrier saved</button></div>
+<figcaption aria-live="polite">Cinder Quay and The Playground are open. Ironveil Foundry shows its name behind a lock, and Ashfall District is a signal without a name.</figcaption></figure>
+<h3>A new route</h3>
+<div class="clips two">
+<figure class="clip"><div class="frame"><video controls playsinline preload="none"
+ poster="media/route1.jpg" src="media/route1.mp4" width="1280" height="720"
+ aria-label="The first route."></video></div>
+<figcaption><b>The first route.</b> The carrier of Cinder Quay is safe. Its marker is stamped, the line burns through, and Ironveil Foundry opens. Any key ends it.</figcaption></figure>
+<figure class="clip"><div class="frame"><video controls playsinline preload="none"
+ poster="media/route2.jpg" src="media/route2.mp4" width="1280" height="720"
+ aria-label="The second route."></video></div>
+<figcaption><b>The second route.</b> After Ironveil Foundry two lines reach the unknown signal, and it turns out to be Ashfall District.</figcaption></figure></div>
+<h3>Room for more</h3>
+<figure><img src="media/crowd.jpg" width="1600" height="900" loading="lazy"
+ alt="A globe crowded with orange markers, five of them around Cinder Quay, and lines all around the planet">
+<figcaption>Sixty test missions. They are development data and not part of the game. Close markers stand apart, names
+give way to each other, and operations beyond the edge get an arrow. What the planet hides cannot be
+clicked.</figcaption></figure>
+</section>
+
+<section id="briefing">
+<h2>The briefing</h2>
+<p>It holds a picture of the real level, the orders, the machines that stand there, the medal times and the best
+result. Machines, times and finds are read from the level itself, so the briefing cannot promise what is not
+there.</p>
+<img src="media/briefing.jpg" width="1920" height="1080" loading="lazy"
+ alt="The briefing of Cinder Quay beside the globe, with preview, objectives, two machines and medal times">
+<div class="clips" style="margin-top:clamp(2rem,4vw,4rem)">
+<figure class="clip"><div class="frame"><video controls playsinline preload="none"
+ poster="media/deploy.jpg" src="media/deploy.mp4" width="1280" height="720"
+ aria-label="Deployment."></video></div>
+<figcaption><b>Deployment.</b> The door shuts, tells the orders and loads the level behind it, which takes about one second.</figcaption></figure></div>
+</section>
+
+<section id="arsenal">
+<h2>The arsenal</h2>
+<p>Seven machines on a turntable, each with what it breaks, how its special system works, its keys and the operations
+that have it. The arsenal is a collection. Which machines stand in a mission is decided by the mission.</p>
+
+<figure class="stage"><div class="plate"><img src="media/machines_gravewheel.jpg" width="1600"
+ height="900" loading="lazy" alt="Gravewheel"></div>
+<div class="switch" role="group" aria-label="Machine"><button type="button" data-src="media/machines_rigger.jpg" data-text="Heavy bulldozer. Pushes load-bearing walls until they give, and its Surge throws it forward." aria-pressed="false">Rigger</button><button type="button" data-src="media/machines_fleet.jpg" data-text="Service truck. No use against walls, but every cache it picks up counts twice." aria-pressed="false">Fleet 05</button><button type="button" data-src="media/machines_hellspike.jpg" data-text="Missile cycle. Opens walls from a distance. Ramming them does nothing." aria-pressed="false">Hellspike</button><button type="button" data-src="media/machines_gravewheel.jpg" data-text="Drift truck. Its rear bed breaks walls when it swings into them in a slide. The front bumper barely marks them." aria-pressed="true">Gravewheel</button><button type="button" data-src="media/machines_roofreaper.jpg" data-text="Rocket buggy. Takes off from a ramp and enters buildings through the roof." aria-pressed="false">Roofreaper</button><button type="button" data-src="media/machines_ribcrusher.jpg" data-text="Articulated ram. Two hydraulic panels punch sideways, so it belongs between two walls." aria-pressed="false">Ribcrusher</button><button type="button" data-src="media/machines_godhammer.jpg" data-text="Demolition titan. Climbs on its jets and stomps through towers from top to bottom." aria-pressed="false">Godhammer</button></div>
+<figcaption aria-live="polite">Drift truck. Its rear bed breaks walls when it swings into them in a slide. The front bumper barely marks them.</figcaption></figure>
+<h3>From light to steel</h3>
+<div class="pairs">
+<figure class="pair"><div class="frame slider" style="--at:50%">
+<img src="media/steel_now.jpg" width="1440" height="810" loading="lazy"
+ alt="The Rigger in the arsenal in worn yellow steel with its lamps on, marked as operated">
+<img class="old" src="media/steel_before.jpg" width="1440" height="810" loading="lazy"
+ alt="The Rigger in the arsenal as a figure of blue light, marked as not operated yet">
+<i></i><input type="range" min="0" max="100" value="50"
+ aria-label="Share of the picture that shows: Not driven yet">
+</div><div class="tags"><span>Not driven yet</span><span>Driven</span></div>
+<figcaption>A machine that the player has not driven stands on the turntable as light. Once it has been driven, it is steel.</figcaption></figure></div>
+</section>
+
+<section id="interface">
+<h2>The interface</h2>
+<p>Every screen now comes from one set of parts: two typefaces, one panel, one button, and colours that keep one
+meaning each.</p>
+<div class="pairs">
+<figure class="pair"><div class="frame slider" style="--at:27%">
+<img src="media/hud_now.jpg" width="1440" height="810" loading="lazy"
+ alt="The new instruments in a mission: task, carrier with its road, points, machine, keys and map">
+<img class="old" src="media/hud_before.jpg" width="1440" height="810" loading="lazy"
+ alt="The old display in a mission, four black boxes in the corners and a line of key names">
+<i></i><input type="range" min="0" max="100" value="27"
+ aria-label="Share of the picture that shows: Before">
+</div><div class="tags"><span>Before</span><span>Now</span></div>
+<figcaption><b>In a mission.</b> Drag across the picture to go back to the release before. The carrier now has its own instrument with the road ahead and the seconds to the next block. Keys are drawn as keys, and they leave after a few seconds of driving.</figcaption></figure></div>
+<div class="twins"><figure class="twin"><div><div class="before"><span>Before</span><img src="media/title_before.jpg" width="1440" height="810" loading="lazy" alt="The old title, a black column with three menu lines over the harbour district"></div><div class="now"><span>Now</span><img src="media/title_now.jpg" width="1440" height="810" loading="lazy" alt="The new title, the name of the game beside a large turning planet"></div></div><figcaption><b>Title.</b> Behind the old one ran a whole district. The new one shows the planet, and a level loads only when the player deploys.</figcaption></figure><figure class="twin"><div><div class="before"><span>Before</span><img src="media/start_before.jpg" width="1440" height="810" loading="lazy" alt="The old start with the words Carrier rescue and three orders in capitals"></div><div class="now"><span>Now</span><img src="media/start_now.jpg" width="1440" height="810" loading="lazy" alt="The new start with the name of the operation, its region and one order"></div></div><figcaption><b>Start.</b> The operation has a name and a place, and gives one order.</figcaption></figure><figure class="twin"><div><div class="before"><span>Before</span><img src="media/delivered_before.jpg" width="1440" height="810" loading="lazy" alt="The old result with medal, time and score in one line of text"></div><div class="now"><span>Now</span><img src="media/delivered_now.jpg" width="1440" height="810" loading="lazy" alt="The new result with a gold medal, the times at every block, the work done and the operation that has opened"></div></div><figcaption><b>Delivered.</b> Medal, time at every block, points and finds each have a place, and the page says what has opened on the globe.</figcaption></figure><figure class="twin"><div><div class="before"><span>Before</span><img src="media/lost_before.jpg" width="1440" height="810" loading="lazy" alt="The old page after a lost carrier, with a red bar and key names"></div><div class="now"><span>Now</span><img src="media/lost_now.jpg" width="1440" height="810" loading="lazy" alt="The new page after a lost carrier, with the cause, the progress and one piece of advice"></div></div><figcaption><b>Lost.</b> The page names what stood in the way and gives one piece of advice. Enter still tries again at once.</figcaption></figure><figure class="twin"><div><div class="before"><span>Before</span><img src="media/pause_before.jpg" width="1440" height="810" loading="lazy" alt="The old pause, a panel with three lines of key names"></div><div class="now"><span>Now</span><img src="media/pause_now.jpg" width="1440" height="810" loading="lazy" alt="The new pause with buttons to resume, start over, open the settings, return to the globe and quit"></div></div><figcaption><b>Pause.</b> A list of key names became a menu for mouse, keys and controller.</figcaption></figure><figure class="twin"><div><div class="before"><span>Before</span><img src="media/yard_before.jpg" width="1440" height="810" loading="lazy" alt="The old display in The Playground"></div><div class="now"><span>Now</span><img src="media/yard_now.jpg" width="1440" height="810" loading="lazy" alt="The new instruments in The Playground, without a carrier"></div></div><figcaption><b>Free demolition.</b> No carrier, no road and no deadline, so no instrument for them.</figcaption></figure><figure class="twin"><div><div class="before"><span>Before</span><img src="media/debug_before.jpg" width="1440" height="810" loading="lazy" alt="The explosion after a lost carrier with yellow developer text over the picture"></div><div class="now"><span>Now</span><img src="media/debug_now.jpg" width="1440" height="810" loading="lazy" alt="The explosion after a lost carrier with the name of the operation and the cause"></div></div><figcaption><b>The loss film.</b> F1 used to put developer text over the normal game. That now needs a switch at the start of the program.</figcaption></figure></div>
+<h3>How a mission ends</h3>
+<div class="clips two">
+<figure class="clip"><div class="frame"><video controls playsinline preload="none"
+ poster="media/delivery.jpg" src="media/delivery.mp4" width="1280" height="720"
+ aria-label="Delivered."></video></div>
+<figcaption><b>Delivered.</b> The carrier rolls through the gate, the report opens, and the medal lands.</figcaption></figure>
+<figure class="clip"><div class="frame"><video controls playsinline preload="none"
+ poster="media/loss.jpg" src="media/loss.mp4" width="1280" height="720"
+ aria-label="Lost. Contains flashing light."></video></div>
+<figcaption><b>Lost. Contains flashing light.</b> The countdown turns red, the carrier meets the wall, and the district goes. Nothing is booked except one more loss.</figcaption></figure></div>
+</section>
+
+<section id="controller">
+<h2>By controller</h2>
+<p>The whole way from the title into a mission and back works with a controller alone.</p>
+<div class="clips">
+<figure class="clip"><div class="frame"><video controls playsinline preload="none"
+ poster="media/controller.jpg" src="media/controller.mp4" width="1280" height="720"
+ aria-label="Turn, look, deploy, drive."></video></div>
+<figcaption><b>Turn, look, deploy, drive.</b> Sticks turn the globe, the D-pad follows the lines, and the prompts show the buttons of the controller as soon as one is touched.</figcaption></figure></div>
+</section>
+
+<section id="system">
+<h2>How it works</h2>
+<p>Four things are kept apart: what exists, what is open, what the player has done, and what the screen shows. They are
+the boxes with a blue bar. The amber line is the way of a player and of the result.</p>
+<svg class="arrows" aria-hidden="true"><defs>
+<marker id="amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse"
+ orient="auto"><path d="M0 0L8 4L0 8z" fill="#fda832"/></marker>
+<marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse"
+ orient="auto"><path d="M0 0L8 4L0 8z" fill="#3c5f69"/></marker>
+</defs></svg>
+<div class="plan">
+<svg class="wide" viewBox="0 0 1180 372" role="img" aria-labelledby="loop-title loop-text">
+<title id="loop-title">The four parts of the campaign</title>
+<desc id="loop-text">A generator reads campaign.json and the mission maps, checks them and writes the catalog. The
+rules combine catalog and profile. The globe and its pages show the answer. A deployed mission reports to the ledger,
+and the ledger writes to the profile when the carrier arrives. The rules read that profile again.</desc>
+<path class="feed" d="M194 53H220V97M194 141H220V97M220 97H245" marker-end="url(#blue)"/>
+<path class="feed" d="M402 97H453" marker-end="url(#blue)"/>
+<path class="feed" d="M658 97H711" marker-end="url(#blue)"/>
+<path class="way" d="M892 97H947" marker-end="url(#amber)"/>
+<path class="way" d="M1063 130V289" marker-end="url(#amber)"/>
+<path class="way" d="M948 323H893" marker-end="url(#amber)"/>
+<path class="way" d="M712 323H659" marker-end="url(#amber)"/>
+<path class="way" d="M556 290V210H802V131" marker-end="url(#amber)"/>
+<path class="plain" d="M0.5 20.5H180L193.5 34V86H0.5z"/>
+<text class="what" x="16" y="48">campaign.json</text><text class="sub" x="16" y="70">words, places, rules, lines</text>
+<path class="plain" d="M0.5 108.5H180L193.5 122V174H0.5z"/>
+<text class="what" x="16" y="136">Mission maps</text><text class="sub" x="16" y="158">machines, times, finds</text>
+<path class="plain" d="M246.5 64.5H388L401.5 78V130H246.5z"/>
+<text class="what" x="262" y="92">Generator</text><text class="sub" x="262" y="114">checks, then writes</text>
+<path class="box" d="M454.5 64.5H644L657.5 78V130H454.5z"/><path class="part" d="M454 64h4v66h-4z"/>
+<text class="what" x="474" y="92">Catalog</text><text class="sub" x="474" y="114">what exists</text>
+<path class="box" d="M712.5 64.5H878L891.5 78V130H712.5z"/><path class="part" d="M712 64h4v66h-4z"/>
+<text class="what" x="732" y="92">Rules</text><text class="sub" x="732" y="114">what is open</text>
+<path class="box" d="M948.5 64.5H1164L1177.5 78V130H948.5z"/><path class="part" d="M948 64h4v66h-4z"/>
+<text class="what" x="968" y="92">Globe and pages</text><text class="sub" x="968" y="114">what the player sees</text>
+<path class="plain" d="M948.5 290.5H1164L1177.5 304V356H948.5z"/>
+<text class="what" x="964" y="318">Mission</text><text class="sub" x="964" y="340">plays as before</text>
+<path class="plain" d="M712.5 290.5H878L891.5 304V356H712.5z"/>
+<text class="what" x="728" y="318">Ledger</text><text class="sub" x="728" y="340">waits for the arrival</text>
+<path class="box" d="M454.5 290.5H644L657.5 304V356H454.5z"/><path class="part" d="M454 290h4v66h-4z"/>
+<text class="what" x="474" y="318">Profile</text><text class="sub" x="474" y="340">what the player has done</text>
+<text class="sub" x="1077" y="215">Deploy</text>
+<text class="sub" x="570" y="200">What is open is never stored</text>
+</svg>
+<svg class="narrow" viewBox="0 0 352 542" role="img" aria-labelledby="loop-title loop-text">
+<path class="feed" d="M82 62V79H270V62M176 79V95" marker-end="url(#blue)"/>
+<path class="feed" d="M176 158V191" marker-end="url(#blue)"/><path class="feed" d="M176 254V287" marker-end="url(#blue)"/>
+<path class="way" d="M124 350V367H82V383" marker-end="url(#amber)"/>
+<path class="way" d="M82 446V479" marker-end="url(#amber)"/>
+<path class="way" d="M164 511H187" marker-end="url(#amber)"/>
+<path class="way" d="M270 480V447" marker-end="url(#amber)"/>
+<path class="way" d="M270 384V367H228V351" marker-end="url(#amber)"/>
+<path class="plain" d="M.5 .5H150L163.5 14V61.5H.5z"/>
+<text class="what" x="14" y="27">campaign.json</text><text class="sub" x="14" y="47">words, places, rules</text>
+<path class="plain" d="M188.5 .5H338L351.5 14V61.5H188.5z"/>
+<text class="what" x="202" y="27">Mission maps</text><text class="sub" x="202" y="47">machines, times, finds</text>
+<path class="plain" d="M94.5 96.5H244L257.5 110V157.5H94.5z"/>
+<text class="what" x="108" y="123">Generator</text><text class="sub" x="108" y="143">checks, then writes</text>
+<path class="box" d="M94.5 192.5H244L257.5 206V253.5H94.5z"/><path class="part" d="M94 192h4v62h-4z"/>
+<text class="what" x="110" y="219">Catalog</text><text class="sub" x="110" y="239">what exists</text>
+<path class="box" d="M94.5 288.5H244L257.5 302V349.5H94.5z"/><path class="part" d="M94 288h4v62h-4z"/>
+<text class="what" x="110" y="315">Rules</text><text class="sub" x="110" y="335">what is open</text>
+<path class="box" d="M.5 384.5H150L163.5 398V445.5H.5z"/><path class="part" d="M0 384h4v62h-4z"/>
+<text class="what" x="14" y="411">Globe and pages</text><text class="sub" x="14" y="431">what the player sees</text>
+<path class="box" d="M188.5 384.5H338L351.5 398V445.5H188.5z"/><path class="part" d="M188 384h4v62h-4z"/>
+<text class="what" x="202" y="411">Profile</text><text class="sub" x="202" y="431">what the player did</text>
+<path class="plain" d="M.5 480.5H150L163.5 494V541.5H.5z"/>
+<text class="what" x="14" y="507">Mission</text><text class="sub" x="14" y="527">plays as before</text>
+<path class="plain" d="M188.5 480.5H338L351.5 494V541.5H188.5z"/>
+<text class="what" x="202" y="507">Ledger</text><text class="sub" x="202" y="527">waits for the arrival</text>
+<text class="sub" x="94" y="467">Deploy</text>
+</svg>
+</div>
+
+<h3>Lines open nothing</h3>
+<p>The lines on the globe join places and may form rings. What opens a mission stands in its own conditions, for
+example a finished mission, a medal, a find or a machine that was driven.</p>
+<div class="graphs">
+<figure class="plan"><figcaption>The lines on the globe</figcaption>
+<svg viewBox="0 0 420 285" role="img" aria-label="Lines join The Playground with Cinder Quay, Cinder Quay with Ironveil
+ Foundry, Ironveil Foundry with Ashfall District, and Ashfall District with Cinder Quay again.">
+<defs><path id="hex" d="M0-16L14-8V8L0 16L-14 8V-8z"/><path id="tri" d="M0-16L16 12H-16z"/></defs>
+<path class="way" d="M52 205Q90 130 158 95Q245 40 335 70Q327 160 262 215Q190 180 158 95"/>
+<use class="node" href="#tri" x="52" y="205"/><use class="node" href="#hex" x="158" y="95"/>
+<use class="node" href="#hex" x="335" y="70"/><use class="node" href="#hex" x="262" y="215"/>
+<text class="what" x="8" y="248">The Playground</text><text class="what" x="143" y="66" text-anchor="end">Cinder Quay</text>
+<text class="what" x="335" y="36" text-anchor="middle">Ironveil Foundry</text>
+<text class="what" x="262" y="256" text-anchor="middle">Ashfall District</text>
+</svg></figure>
+<figure class="plan"><figcaption>What opens what</figcaption>
+<svg viewBox="0 0 420 285" role="img" aria-label="The Playground and Cinder Quay are open from the start. Cinder Quay opens
+ Ironveil Foundry, and Ironveil Foundry opens Ashfall District.">
+<path class="way" d="M180 92L314 73" marker-end="url(#amber)"/><path class="way" d="M325 92L275 194" marker-end="url(#amber)"/>
+<use class="node" href="#tri" x="52" y="205"/><use class="node" href="#hex" x="158" y="95"/>
+<use class="node" href="#hex" x="335" y="70"/><use class="node" href="#hex" x="262" y="215"/>
+<text class="what" x="8" y="248">The Playground</text><text class="sub" x="8" y="268">open from the start</text>
+<text class="what" x="143" y="46" text-anchor="end">Cinder Quay</text>
+<text class="sub" x="143" y="66" text-anchor="end">open from the start</text>
+<text class="what" x="335" y="18" text-anchor="middle">Ironveil Foundry</text>
+<text class="sub" x="335" y="38" text-anchor="middle">after Cinder Quay</text>
+<text class="what" x="262" y="256" text-anchor="middle">Ashfall District</text>
+<text class="sub" x="262" y="276" text-anchor="middle">after Ironveil Foundry</text>
+</svg></figure>
+</div>
+
+<h3>What counts</h3>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Event</th><th scope="col">What the campaign books</th></tr></thead><tbody><tr><th scope="row">Carrier delivered</th><td>Completion, medal, best time, points, finds and machines of this run. A better old value stays</td></tr><tr><th scope="row">Carrier lost</th><td>One more loss. Finds and machines of this run are dropped</td></tr><tr><th scope="row">Free demolition</th><td>Its own best points. No completion, no medal, no route</td></tr><tr><th scope="row">Restart, pause, return to the globe</th><td>Nothing</td></tr></tbody></table></div>
+<h3>A new operation is an entry in a file</h3>
+<p>Globe, briefing, list, arsenal and rules read the same catalog. One of the tests gives the finished package an
+operation that exists only as data and plays it from the globe.</p>
+</section>
+
+<section id="numbers">
+<h2>Measurements</h2>
+<p>Packaged Win64 Development build on a GeForce RTX 4070 and a Core i5-14600KF, at 2560 × 1440 with full internal
+resolution and all settings at Epic.</p>
+<dl class="tiles"><div><dt>Start to title</dt><dd>1.8 s<small>First start after an installation: 5.3 s</small></dd></div><div><dt>Briefing to mission</dt><dd>1.1 s<small>Average of ten trips</small></dd></div><div><dt>Mission to globe</dt><dd>1.0 s<small>Average of ten trips</small></dd></div><div><dt>Load of the card on the globe</dt><dd>39 %<small>At the usual limit of 90 FPS</small></dd></div></dl>
+
+<div class="chart"><h4>Every page is faster than the target</h4>
+<p>Average frames per second without a frame limit</p>
+<svg class="wide" viewBox="0 0 882 406" role="img" aria-label="Average frames per second on nine pages. The table below has all numbers."><line class="grid" x1="262.0" x2="262.0" y1="34" y2="376"/><text class="tick" x="262.0" y="396">0</text><line class="grid" x1="374.0" x2="374.0" y1="34" y2="376"/><text class="tick" x="374.0" y="396">50</text><line class="grid" x1="486.0" x2="486.0" y1="34" y2="376"/><text class="tick" x="486.0" y="396">100</text><line class="grid" x1="598.0" x2="598.0" y1="34" y2="376"/><text class="tick" x="598.0" y="396">150</text><line class="grid" x1="710.0" x2="710.0" y1="34" y2="376"/><text class="tick" x="710.0" y="396">200</text><line class="grid" x1="822.0" x2="822.0" y1="34" y2="376"/><text class="tick" x="822.0" y="396">250</text><g class="row" tabindex="0" data-name="Title" data-note="Average FPS|229.7|Slowest 1 %, FPS|202.5|95 % of pictures within, ms|4.67|Graphics card, ms|4.13|At the usual limit, FPS|90.0|Load of the card then|39 %" aria-label="Title: 230 FPS"><rect class="hit" x="0" y="34" width="882" height="38"/><text class="name" x="248" y="58.0">Title</text><path class="bar" d="M262 43.0H772.4q4 0 4 4V59.0q0 4 -4 4H262z"/><text class="value" x="784.4" y="59.0">230</text></g><g class="row" tabindex="0" data-name="Globe" data-note="Average FPS|248.2|Slowest 1 %, FPS|220.4|95 % of pictures within, ms|4.29|Graphics card, ms|3.83|At the usual limit, FPS|90.0|Load of the card then|39 %" aria-label="Globe: 248 FPS"><rect class="hit" x="0" y="72" width="882" height="38"/><text class="name" x="248" y="96.0">Globe</text><path class="bar" d="M262 81.0H813.9q4 0 4 4V97.0q0 4 -4 4H262z"/><text class="value" x="825.9" y="97.0">248</text></g><g class="row" tabindex="0" data-name="Globe while it turns" data-note="Average FPS|224.6|Slowest 1 %, FPS|184.3|95 % of pictures within, ms|4.73|Graphics card, ms|4.22|At the usual limit, FPS|90.0|Load of the card then|39 %" aria-label="Globe while it turns: 225 FPS"><rect class="hit" x="0" y="110" width="882" height="38"/><text class="name" x="248" y="134.0">Globe while it turns</text><path class="bar" d="M262 119.0H761.1q4 0 4 4V135.0q0 4 -4 4H262z"/><text class="value" x="773.1" y="135.0">225</text></g><g class="row" tabindex="0" data-name="Turning with sixty test missions" data-note="Average FPS|218.7|Slowest 1 %, FPS|194.0|95 % of pictures within, ms|4.86|Graphics card, ms|4.34|At the usual limit, FPS|90.0|Load of the card then|40 %" aria-label="Turning with sixty test missions: 219 FPS"><rect class="hit" x="0" y="148" width="882" height="38"/><text class="name" x="248" y="172.0">Turning with sixty test missions</text><path class="bar" d="M262 157.0H747.9q4 0 4 4V173.0q0 4 -4 4H262z"/><text class="value" x="759.9" y="173.0">219</text></g><g class="row" tabindex="0" data-name="Briefing" data-note="Average FPS|243.3|Slowest 1 %, FPS|214.7|95 % of pictures within, ms|4.35|Graphics card, ms|3.90|At the usual limit, FPS|90.0|Load of the card then|38 %" aria-label="Briefing: 243 FPS"><rect class="hit" x="0" y="186" width="882" height="38"/><text class="name" x="248" y="210.0">Briefing</text><path class="bar" d="M262 195.0H802.9q4 0 4 4V211.0q0 4 -4 4H262z"/><text class="value" x="814.9" y="211.0">243</text></g><g class="row" tabindex="0" data-name="Arsenal" data-note="Average FPS|125.4|Slowest 1 %, FPS|110.3|95 % of pictures within, ms|8.34|Graphics card, ms|7.75|At the usual limit, FPS|90.0|Load of the card then|70 %" aria-label="Arsenal: 125 FPS"><rect class="hit" x="0" y="224" width="882" height="38"/><text class="name" x="248" y="248.0">Arsenal</text><path class="bar" d="M262 233.0H539.0q4 0 4 4V249.0q0 4 -4 4H262z"/><text class="value" x="551.0" y="249.0">125</text></g><g class="row" tabindex="0" data-name="Arsenal while the machine changes" data-note="Average FPS|130.3|Slowest 1 %, FPS|108.0|95 % of pictures within, ms|8.26|Graphics card, ms|7.46|At the usual limit, FPS|90.0|Load of the card then|68 %" aria-label="Arsenal while the machine changes: 130 FPS"><rect class="hit" x="0" y="262" width="882" height="38"/><text class="name" x="248" y="286.0">Arsenal while the machine changes</text><path class="bar" d="M262 271.0H549.8q4 0 4 4V287.0q0 4 -4 4H262z"/><text class="value" x="561.8" y="287.0">130</text></g><g class="row" tabindex="0" data-name="Mission in Cinder Quay" data-note="Average FPS|79.0|Slowest 1 %, FPS|71.1|95 % of pictures within, ms|13.52|Graphics card, ms|12.28|At the usual limit, FPS|78.4|Load of the card then|98 %" aria-label="Mission in Cinder Quay: 79 FPS"><rect class="hit" x="0" y="300" width="882" height="38"/><text class="name" x="248" y="324.0">Mission in Cinder Quay</text><path class="bar" d="M262 309.0H435.0q4 0 4 4V325.0q0 4 -4 4H262z"/><text class="value" x="447.0" y="325.0">79</text></g><g class="row" tabindex="0" data-name="Pause in that mission" data-note="Average FPS|77.4|Slowest 1 %, FPS|70.0|95 % of pictures within, ms|13.67|Graphics card, ms|12.55|At the usual limit, FPS|77.2|Load of the card then|98 %" aria-label="Pause in that mission: 77 FPS"><rect class="hit" x="0" y="338" width="882" height="38"/><text class="name" x="248" y="362.0">Pause in that mission</text><path class="bar" d="M262 347.0H431.3q4 0 4 4V363.0q0 4 -4 4H262z"/><text class="value" x="443.3" y="363.0">77</text></g><line class="goal" x1="396.4" x2="396.4" y1="26" y2="376"/><text class="goal-name" x="402.4" y="22">Target, 60 FPS</text></svg><svg class="narrow" viewBox="0 0 344 478" role="img" aria-label="Average frames per second on nine pages. The table below has all numbers."><line class="grid" x1="5.0" x2="5.0" y1="34" y2="448"/><text class="tick" x="5.0" y="468">0</text><line class="grid" x1="64.0" x2="64.0" y1="34" y2="448"/><text class="tick" x="64.0" y="468">50</text><line class="grid" x1="123.0" x2="123.0" y1="34" y2="448"/><text class="tick" x="123.0" y="468">100</text><line class="grid" x1="182.0" x2="182.0" y1="34" y2="448"/><text class="tick" x="182.0" y="468">150</text><line class="grid" x1="241.0" x2="241.0" y1="34" y2="448"/><text class="tick" x="241.0" y="468">200</text><line class="grid" x1="300.0" x2="300.0" y1="34" y2="448"/><text class="tick" x="300.0" y="468">250</text><line class="goal" x1="75.8" x2="75.8" y1="26" y2="448"/><text class="goal-name" x="81.8" y="22">Target, 60 FPS</text><g class="row" tabindex="0" data-name="Title" data-note="Average FPS|229.7|Slowest 1 %, FPS|202.5|95 % of pictures within, ms|4.67|Graphics card, ms|4.13|At the usual limit, FPS|90.0|Load of the card then|39 %" aria-label="Title: 230 FPS"><rect class="hit" x="0" y="34" width="344" height="46"/><text class="name" x="5" y="54">Title</text><path class="bar" d="M5 60H272.0q4 0 4 4V72q0 4 -4 4H5z"/><text class="value" x="284.0" y="72">230</text></g><g class="row" tabindex="0" data-name="Globe" data-note="Average FPS|248.2|Slowest 1 %, FPS|220.4|95 % of pictures within, ms|4.29|Graphics card, ms|3.83|At the usual limit, FPS|90.0|Load of the card then|39 %" aria-label="Globe: 248 FPS"><rect class="hit" x="0" y="80" width="344" height="46"/><text class="name" x="5" y="100">Globe</text><path class="bar" d="M5 106H293.8q4 0 4 4V118q0 4 -4 4H5z"/><text class="value" x="305.8" y="118">248</text></g><g class="row" tabindex="0" data-name="Globe while it turns" data-note="Average FPS|224.6|Slowest 1 %, FPS|184.3|95 % of pictures within, ms|4.73|Graphics card, ms|4.22|At the usual limit, FPS|90.0|Load of the card then|39 %" aria-label="Globe while it turns: 225 FPS"><rect class="hit" x="0" y="126" width="344" height="46"/><text class="name" x="5" y="146">Globe while it turns</text><path class="bar" d="M5 152H266.0q4 0 4 4V164q0 4 -4 4H5z"/><text class="value" x="278.0" y="164">225</text></g><g class="row" tabindex="0" data-name="Turning with sixty test missions" data-note="Average FPS|218.7|Slowest 1 %, FPS|194.0|95 % of pictures within, ms|4.86|Graphics card, ms|4.34|At the usual limit, FPS|90.0|Load of the card then|40 %" aria-label="Turning with sixty test missions: 219 FPS"><rect class="hit" x="0" y="172" width="344" height="46"/><text class="name" x="5" y="192">Turning with sixty test missions</text><path class="bar" d="M5 198H259.1q4 0 4 4V210q0 4 -4 4H5z"/><text class="value" x="271.1" y="210">219</text></g><g class="row" tabindex="0" data-name="Briefing" data-note="Average FPS|243.3|Slowest 1 %, FPS|214.7|95 % of pictures within, ms|4.35|Graphics card, ms|3.90|At the usual limit, FPS|90.0|Load of the card then|38 %" aria-label="Briefing: 243 FPS"><rect class="hit" x="0" y="218" width="344" height="46"/><text class="name" x="5" y="238">Briefing</text><path class="bar" d="M5 244H288.1q4 0 4 4V256q0 4 -4 4H5z"/><text class="value" x="300.1" y="256">243</text></g><g class="row" tabindex="0" data-name="Arsenal" data-note="Average FPS|125.4|Slowest 1 %, FPS|110.3|95 % of pictures within, ms|8.34|Graphics card, ms|7.75|At the usual limit, FPS|90.0|Load of the card then|70 %" aria-label="Arsenal: 125 FPS"><rect class="hit" x="0" y="264" width="344" height="46"/><text class="name" x="5" y="284">Arsenal</text><path class="bar" d="M5 290H149.0q4 0 4 4V302q0 4 -4 4H5z"/><text class="value" x="161.0" y="302">125</text></g><g class="row" tabindex="0" data-name="Arsenal while the machine changes" data-note="Average FPS|130.3|Slowest 1 %, FPS|108.0|95 % of pictures within, ms|8.26|Graphics card, ms|7.46|At the usual limit, FPS|90.0|Load of the card then|68 %" aria-label="Arsenal while the machine changes: 130 FPS"><rect class="hit" x="0" y="310" width="344" height="46"/><text class="name" x="5" y="330">Arsenal while the machine changes</text><path class="bar" d="M5 336H154.7q4 0 4 4V348q0 4 -4 4H5z"/><text class="value" x="166.7" y="348">130</text></g><g class="row" tabindex="0" data-name="Mission in Cinder Quay" data-note="Average FPS|79.0|Slowest 1 %, FPS|71.1|95 % of pictures within, ms|13.52|Graphics card, ms|12.28|At the usual limit, FPS|78.4|Load of the card then|98 %" aria-label="Mission in Cinder Quay: 79 FPS"><rect class="hit" x="0" y="356" width="344" height="46"/><text class="name" x="5" y="376">Mission in Cinder Quay</text><path class="bar" d="M5 382H94.2q4 0 4 4V394q0 4 -4 4H5z"/><text class="value" x="106.2" y="394">79</text></g><g class="row" tabindex="0" data-name="Pause in that mission" data-note="Average FPS|77.4|Slowest 1 %, FPS|70.0|95 % of pictures within, ms|13.67|Graphics card, ms|12.55|At the usual limit, FPS|77.2|Load of the card then|98 %" aria-label="Pause in that mission: 77 FPS"><rect class="hit" x="0" y="402" width="344" height="46"/><text class="name" x="5" y="422">Pause in that mission</text><path class="bar" d="M5 428H92.3q4 0 4 4V440q0 4 -4 4H5z"/><text class="value" x="104.3" y="440">77</text></g></svg></div>
+<details><summary>All numbers in a table</summary><div class="scroll"><table class="figures"><thead><tr><th scope="col">Page</th><th scope="col">Average FPS</th><th scope="col">Slowest 1 %, FPS</th><th scope="col">95 % of pictures within, ms</th><th scope="col">Graphics card, ms</th><th scope="col">At the usual limit, FPS</th><th scope="col">Load of the card then</th></tr></thead><tbody><tr><th scope="row">Title</th><td>229.7</td><td>202.5</td><td>4.67</td><td>4.13</td><td>90.0</td><td>39 %</td></tr><tr><th scope="row">Globe</th><td>248.2</td><td>220.4</td><td>4.29</td><td>3.83</td><td>90.0</td><td>39 %</td></tr><tr><th scope="row">Globe while it turns</th><td>224.6</td><td>184.3</td><td>4.73</td><td>4.22</td><td>90.0</td><td>39 %</td></tr><tr><th scope="row">Turning with sixty test missions</th><td>218.7</td><td>194.0</td><td>4.86</td><td>4.34</td><td>90.0</td><td>40 %</td></tr><tr><th scope="row">Briefing</th><td>243.3</td><td>214.7</td><td>4.35</td><td>3.90</td><td>90.0</td><td>38 %</td></tr><tr><th scope="row">Arsenal</th><td>125.4</td><td>110.3</td><td>8.34</td><td>7.75</td><td>90.0</td><td>70 %</td></tr><tr><th scope="row">Arsenal while the machine changes</th><td>130.3</td><td>108.0</td><td>8.26</td><td>7.46</td><td>90.0</td><td>68 %</td></tr><tr><th scope="row">Mission in Cinder Quay</th><td>79.0</td><td>71.1</td><td>13.52</td><td>12.28</td><td>78.4</td><td>98 %</td></tr><tr><th scope="row">Pause in that mission</th><td>77.4</td><td>70.0</td><td>13.67</td><td>12.55</td><td>77.2</td><td>98 %</td></tr></tbody></table></div></details>
+
+<div class="chart"><h4>Thirty trips leave no trace in memory</h4>
+<p>Working memory of the game on the globe, in MiB, at 1920 × 1080</p>
+<svg class="line-chart wide" viewBox="0 0 912 286" role="img" tabindex="0" aria-label="Memory of the game over 30 trips, from 1132 to 1336 MiB. The table below has all numbers."><line class="grid" x1="62" x2="832" y1="240.0" y2="240.0"/><text class="side" x="52" y="244.0">0</text><line class="grid" x1="62" x2="832" y1="166.66666666666669" y2="166.66666666666669"/><text class="side" x="52" y="170.66666666666669">500</text><line class="grid" x1="62" x2="832" y1="93.33333333333334" y2="93.33333333333334"/><text class="side" x="52" y="97.33333333333334">1,000</text><line class="grid" x1="62" x2="832" y1="20.0" y2="20.0"/><text class="side" x="52" y="24.0">1,500</text><text class="tick" x="62.0" y="260">0</text><text class="tick" x="190.3" y="260">5</text><text class="tick" x="318.7" y="260">10</text><text class="tick" x="447.0" y="260">15</text><text class="tick" x="575.3" y="260">20</text><text class="tick" x="703.7" y="260">25</text><text class="tick" x="832.0" y="260">30</text><text class="tick" x="447.0" y="282">Trips into a mission and back</text><line class="cross" y1="20" y2="240" visibility="hidden"/><path class="line" d="M62.0 73.9L87.7 47.6L113.3 45.8L139.0 45.4L164.7 45.4L190.3 41.9L216.0 46.0L241.7 43.5L267.3 44.0L293.0 45.5L318.7 46.0L344.3 43.2L370.0 46.5L395.7 38.9L421.3 41.7L447.0 39.7L472.7 40.8L498.3 40.5L524.0 42.5L549.7 41.1L575.3 41.1L601.0 40.1L626.7 42.5L652.3 41.3L678.0 45.5L703.7 43.7L729.3 44.1L755.0 43.0L780.7 43.8L806.3 42.9L832.0 44.0"/><circle class="dot" cx="832.0" cy="44.0" r="5"/><text class="value" x="844.0" y="49.0">1,336</text><rect class="slot" x="49.2" y="20" width="25.7" height="220" data-x="62.0" data-y="73.9" data-name="Before the first trip" data-note="Game, MiB|1,132|Streamed textures, MiB|98.8|Other textures, MiB|144.8|Objects|35,953"/><rect class="slot" x="74.8" y="20" width="25.7" height="220" data-x="87.7" data-y="47.6" data-name="After trip 1" data-note="Game, MiB|1,312|Streamed textures, MiB|98.7|Other textures, MiB|463.5|Objects|35,950"/><rect class="slot" x="100.5" y="20" width="25.7" height="220" data-x="113.3" data-y="45.8" data-name="After trip 2" data-note="Game, MiB|1,324|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="126.2" y="20" width="25.7" height="220" data-x="139.0" data-y="45.4" data-name="After trip 3" data-note="Game, MiB|1,327|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="151.8" y="20" width="25.7" height="220" data-x="164.7" data-y="45.4" data-name="After trip 4" data-note="Game, MiB|1,327|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="177.5" y="20" width="25.7" height="220" data-x="190.3" data-y="41.9" data-name="After trip 5" data-note="Game, MiB|1,350|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="203.2" y="20" width="25.7" height="220" data-x="216.0" data-y="46.0" data-name="After trip 6" data-note="Game, MiB|1,323|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="228.8" y="20" width="25.7" height="220" data-x="241.7" data-y="43.5" data-name="After trip 7" data-note="Game, MiB|1,340|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="254.5" y="20" width="25.7" height="220" data-x="267.3" data-y="44.0" data-name="After trip 8" data-note="Game, MiB|1,336|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="280.2" y="20" width="25.7" height="220" data-x="293.0" data-y="45.5" data-name="After trip 9" data-note="Game, MiB|1,326|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="305.8" y="20" width="25.7" height="220" data-x="318.7" data-y="46.0" data-name="After trip 10" data-note="Game, MiB|1,323|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="331.5" y="20" width="25.7" height="220" data-x="344.3" data-y="43.2" data-name="After trip 11" data-note="Game, MiB|1,342|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="357.2" y="20" width="25.7" height="220" data-x="370.0" data-y="46.5" data-name="After trip 12" data-note="Game, MiB|1,319|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="382.8" y="20" width="25.7" height="220" data-x="395.7" data-y="38.9" data-name="After trip 13" data-note="Game, MiB|1,371|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="408.5" y="20" width="25.7" height="220" data-x="421.3" data-y="41.7" data-name="After trip 14" data-note="Game, MiB|1,352|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="434.2" y="20" width="25.7" height="220" data-x="447.0" data-y="39.7" data-name="After trip 15" data-note="Game, MiB|1,366|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="459.8" y="20" width="25.7" height="220" data-x="472.7" data-y="40.8" data-name="After trip 16" data-note="Game, MiB|1,358|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="485.5" y="20" width="25.7" height="220" data-x="498.3" data-y="40.5" data-name="After trip 17" data-note="Game, MiB|1,360|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="511.2" y="20" width="25.7" height="220" data-x="524.0" data-y="42.5" data-name="After trip 18" data-note="Game, MiB|1,347|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="536.8" y="20" width="25.7" height="220" data-x="549.7" data-y="41.1" data-name="After trip 19" data-note="Game, MiB|1,356|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="562.5" y="20" width="25.7" height="220" data-x="575.3" data-y="41.1" data-name="After trip 20" data-note="Game, MiB|1,356|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="588.2" y="20" width="25.7" height="220" data-x="601.0" data-y="40.1" data-name="After trip 21" data-note="Game, MiB|1,363|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="613.8" y="20" width="25.7" height="220" data-x="626.7" data-y="42.5" data-name="After trip 22" data-note="Game, MiB|1,347|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="639.5" y="20" width="25.7" height="220" data-x="652.3" data-y="41.3" data-name="After trip 23" data-note="Game, MiB|1,355|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="665.2" y="20" width="25.7" height="220" data-x="678.0" data-y="45.5" data-name="After trip 24" data-note="Game, MiB|1,326|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="690.8" y="20" width="25.7" height="220" data-x="703.7" data-y="43.7" data-name="After trip 25" data-note="Game, MiB|1,339|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="716.5" y="20" width="25.7" height="220" data-x="729.3" data-y="44.1" data-name="After trip 26" data-note="Game, MiB|1,336|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="742.2" y="20" width="25.7" height="220" data-x="755.0" data-y="43.0" data-name="After trip 27" data-note="Game, MiB|1,343|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="767.8" y="20" width="25.7" height="220" data-x="780.7" data-y="43.8" data-name="After trip 28" data-note="Game, MiB|1,338|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="793.5" y="20" width="25.7" height="220" data-x="806.3" data-y="42.9" data-name="After trip 29" data-note="Game, MiB|1,344|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="819.2" y="20" width="25.7" height="220" data-x="832.0" data-y="44.0" data-name="After trip 30" data-note="Game, MiB|1,336|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><circle class="dot at" r="5" visibility="hidden"/></svg><svg class="line-chart narrow" viewBox="0 0 344 286" role="img" tabindex="0" aria-label="Memory of the game over 30 trips, from 1132 to 1336 MiB. The table below has all numbers."><line class="grid" x1="46" x2="296" y1="240.0" y2="240.0"/><text class="side" x="36" y="244.0">0</text><line class="grid" x1="46" x2="296" y1="166.66666666666669" y2="166.66666666666669"/><text class="side" x="36" y="170.66666666666669">500</text><line class="grid" x1="46" x2="296" y1="93.33333333333334" y2="93.33333333333334"/><text class="side" x="36" y="97.33333333333334">1,000</text><line class="grid" x1="46" x2="296" y1="20.0" y2="20.0"/><text class="side" x="36" y="24.0">1,500</text><text class="tick" x="46.0" y="260">0</text><text class="tick" x="129.3" y="260">10</text><text class="tick" x="212.7" y="260">20</text><text class="tick" x="296.0" y="260">30</text><text class="tick" x="171.0" y="282">Trips into a mission and back</text><line class="cross" y1="20" y2="240" visibility="hidden"/><path class="line" d="M46.0 73.9L54.3 47.6L62.7 45.8L71.0 45.4L79.3 45.4L87.7 41.9L96.0 46.0L104.3 43.5L112.7 44.0L121.0 45.5L129.3 46.0L137.7 43.2L146.0 46.5L154.3 38.9L162.7 41.7L171.0 39.7L179.3 40.8L187.7 40.5L196.0 42.5L204.3 41.1L212.7 41.1L221.0 40.1L229.3 42.5L237.7 41.3L246.0 45.5L254.3 43.7L262.7 44.1L271.0 43.0L279.3 43.8L287.7 42.9L296.0 44.0"/><circle class="dot" cx="296.0" cy="44.0" r="5"/><text class="value" x="304.0" y="49.0">1,336</text><rect class="slot" x="41.8" y="20" width="8.3" height="220" data-x="46.0" data-y="73.9" data-name="Before the first trip" data-note="Game, MiB|1,132|Streamed textures, MiB|98.8|Other textures, MiB|144.8|Objects|35,953"/><rect class="slot" x="50.2" y="20" width="8.3" height="220" data-x="54.3" data-y="47.6" data-name="After trip 1" data-note="Game, MiB|1,312|Streamed textures, MiB|98.7|Other textures, MiB|463.5|Objects|35,950"/><rect class="slot" x="58.5" y="20" width="8.3" height="220" data-x="62.7" data-y="45.8" data-name="After trip 2" data-note="Game, MiB|1,324|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="66.8" y="20" width="8.3" height="220" data-x="71.0" data-y="45.4" data-name="After trip 3" data-note="Game, MiB|1,327|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="75.2" y="20" width="8.3" height="220" data-x="79.3" data-y="45.4" data-name="After trip 4" data-note="Game, MiB|1,327|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="83.5" y="20" width="8.3" height="220" data-x="87.7" data-y="41.9" data-name="After trip 5" data-note="Game, MiB|1,350|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="91.8" y="20" width="8.3" height="220" data-x="96.0" data-y="46.0" data-name="After trip 6" data-note="Game, MiB|1,323|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="100.2" y="20" width="8.3" height="220" data-x="104.3" data-y="43.5" data-name="After trip 7" data-note="Game, MiB|1,340|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="108.5" y="20" width="8.3" height="220" data-x="112.7" data-y="44.0" data-name="After trip 8" data-note="Game, MiB|1,336|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="116.8" y="20" width="8.3" height="220" data-x="121.0" data-y="45.5" data-name="After trip 9" data-note="Game, MiB|1,326|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="125.2" y="20" width="8.3" height="220" data-x="129.3" data-y="46.0" data-name="After trip 10" data-note="Game, MiB|1,323|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="133.5" y="20" width="8.3" height="220" data-x="137.7" data-y="43.2" data-name="After trip 11" data-note="Game, MiB|1,342|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="141.8" y="20" width="8.3" height="220" data-x="146.0" data-y="46.5" data-name="After trip 12" data-note="Game, MiB|1,319|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="150.2" y="20" width="8.3" height="220" data-x="154.3" data-y="38.9" data-name="After trip 13" data-note="Game, MiB|1,371|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="158.5" y="20" width="8.3" height="220" data-x="162.7" data-y="41.7" data-name="After trip 14" data-note="Game, MiB|1,352|Streamed textures, MiB|98.7|Other textures, MiB|456.4|Objects|35,950"/><rect class="slot" x="166.8" y="20" width="8.3" height="220" data-x="171.0" data-y="39.7" data-name="After trip 15" data-note="Game, MiB|1,366|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="175.2" y="20" width="8.3" height="220" data-x="179.3" data-y="40.8" data-name="After trip 16" data-note="Game, MiB|1,358|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="183.5" y="20" width="8.3" height="220" data-x="187.7" data-y="40.5" data-name="After trip 17" data-note="Game, MiB|1,360|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="191.8" y="20" width="8.3" height="220" data-x="196.0" data-y="42.5" data-name="After trip 18" data-note="Game, MiB|1,347|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="200.2" y="20" width="8.3" height="220" data-x="204.3" data-y="41.1" data-name="After trip 19" data-note="Game, MiB|1,356|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="208.5" y="20" width="8.3" height="220" data-x="212.7" data-y="41.1" data-name="After trip 20" data-note="Game, MiB|1,356|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="216.8" y="20" width="8.3" height="220" data-x="221.0" data-y="40.1" data-name="After trip 21" data-note="Game, MiB|1,363|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="225.2" y="20" width="8.3" height="220" data-x="229.3" data-y="42.5" data-name="After trip 22" data-note="Game, MiB|1,347|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="233.5" y="20" width="8.3" height="220" data-x="237.7" data-y="41.3" data-name="After trip 23" data-note="Game, MiB|1,355|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="241.8" y="20" width="8.3" height="220" data-x="246.0" data-y="45.5" data-name="After trip 24" data-note="Game, MiB|1,326|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="250.2" y="20" width="8.3" height="220" data-x="254.3" data-y="43.7" data-name="After trip 25" data-note="Game, MiB|1,339|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="258.5" y="20" width="8.3" height="220" data-x="262.7" data-y="44.1" data-name="After trip 26" data-note="Game, MiB|1,336|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="266.8" y="20" width="8.3" height="220" data-x="271.0" data-y="43.0" data-name="After trip 27" data-note="Game, MiB|1,343|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="275.2" y="20" width="8.3" height="220" data-x="279.3" data-y="43.8" data-name="After trip 28" data-note="Game, MiB|1,338|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="283.5" y="20" width="8.3" height="220" data-x="287.7" data-y="42.9" data-name="After trip 29" data-note="Game, MiB|1,344|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><rect class="slot" x="291.8" y="20" width="8.3" height="220" data-x="296.0" data-y="44.0" data-name="After trip 30" data-note="Game, MiB|1,336|Streamed textures, MiB|98.7|Other textures, MiB|461.2|Objects|35,950"/><circle class="dot at" r="5" visibility="hidden"/></svg></div>
+<details><summary>All numbers in a table</summary><div class="scroll"><table class="figures"><thead><tr><th scope="col">Moment</th><th scope="col">Game, MiB</th><th scope="col">Streamed textures, MiB</th><th scope="col">Other textures, MiB</th><th scope="col">Objects</th></tr></thead><tbody><tr><th scope="row">Before the first trip</th><td>1,132</td><td>98.8</td><td>144.8</td><td>35,953</td></tr><tr><th scope="row">After trip 1</th><td>1,312</td><td>98.7</td><td>463.5</td><td>35,950</td></tr><tr><th scope="row">After trip 2</th><td>1,324</td><td>98.7</td><td>456.4</td><td>35,950</td></tr><tr><th scope="row">After trip 3</th><td>1,327</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 4</th><td>1,327</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 5</th><td>1,350</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 6</th><td>1,323</td><td>98.7</td><td>456.4</td><td>35,950</td></tr><tr><th scope="row">After trip 7</th><td>1,340</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 8</th><td>1,336</td><td>98.7</td><td>456.4</td><td>35,950</td></tr><tr><th scope="row">After trip 9</th><td>1,326</td><td>98.7</td><td>456.4</td><td>35,950</td></tr><tr><th scope="row">After trip 10</th><td>1,323</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 11</th><td>1,342</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 12</th><td>1,319</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 13</th><td>1,371</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 14</th><td>1,352</td><td>98.7</td><td>456.4</td><td>35,950</td></tr><tr><th scope="row">After trip 15</th><td>1,366</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 16</th><td>1,358</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 17</th><td>1,360</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 18</th><td>1,347</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 19</th><td>1,356</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 20</th><td>1,356</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 21</th><td>1,363</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 22</th><td>1,347</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 23</th><td>1,355</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 24</th><td>1,326</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 25</th><td>1,339</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 26</th><td>1,336</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 27</th><td>1,343</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 28</th><td>1,338</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 29</th><td>1,344</td><td>98.7</td><td>461.2</td><td>35,950</td></tr><tr><th scope="row">After trip 30</th><td>1,336</td><td>98.7</td><td>461.2</td><td>35,950</td></tr></tbody></table></div></details>
+
+<h3>Missions run as before</h3>
+<p>The same three drives with the release before and with this one. Nothing of the globe runs behind a mission.</p>
+<div class="scroll"><table class="figures"><thead><tr><th scope="col">Drive</th><th scope="col">FPS before</th><th scope="col">FPS now</th><th scope="col">Change</th><th scope="col">P95 before, ms</th><th scope="col">P95 now, ms</th></tr></thead><tbody><tr><th scope="row">Cinder Quay</th><td>77.5</td><td>77.3</td><td>−0.2 %</td><td>14.12</td><td>14.13</td></tr><tr><th scope="row">Ironveil Foundry</th><td>79.4</td><td>81.8</td><td>+3.0 %</td><td>13.92</td><td>13.42</td></tr><tr><th scope="row">Ashfall District</th><td>85.2</td><td>86.4</td><td>+1.4 %</td><td>13.13</td><td>12.98</td></tr></tbody></table></div>
+
+<h3>Limits</h3>
+<ul class="limits"><li>The campaign holds the four levels that exist. Nothing on the globe is promised that cannot be played.</li><li>Bonus challenges, a second world and most kinds of requirements have no level yet. They were tested with development data.</li><li>Each opening of the arsenal costs one slow picture, 24 to 49 ms in four runs.</li><li>The first start after an installation prepares the graphics driver behind a closed door for about five seconds. Later starts take less than two.</li><li>Everything was measured on one computer. Other graphics cards and other quality levels were not tested.</li><li>Written plans pressed the buttons and moved the sticks. A test with a controller in the hand is still to come, and so is a judgement of the sounds and the music by ear.</li><li>Reduced flashes and reduced motion are options for comfort. They are no claim about photosensitive safety.</li></ul>
+</section>
+</main>
+
+<footer>
+<p>The clouds of the planet are based on a satellite picture. We acknowledge the use of imagery provided by services
+from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
+The rest of the planet, the interface, its sounds and the music of the film were made for this project.</p>
+<p>Lettering: Saira Stencil One and Barlow Condensed, SIL Open Font License 1.1
+(<a href="fonts/SairaStencilOne-OFL.txt">licence</a>, <a href="fonts/BarlowCondensed-OFL.txt">licence</a>). Surfaces and
+skies of the levels: Poly Haven, CC0.</p>
+<p>The idea of a campaign on a globe comes from Blast Corps, a Nintendo 64 game of 1997. No picture, model, sound,
+font or text of it is used here. Blast Corpses is an independent project. Neither NASA nor the owners of Blast Corps have
+a part in it or endorse it.</p>
+</footer>
+
+<script>
+for (const stage of document.querySelectorAll('.stage')) {
+  const plate = stage.querySelector('.plate'), text = stage.querySelector('figcaption');
+  const buttons = [...stage.querySelectorAll('button')];
+  let wanted = 0;
+  for (const button of buttons) {
+    button.addEventListener('click', async () => {
+      const turn = ++wanted, image = new Image(1600, 900);
+      for (const other of buttons) other.setAttribute('aria-pressed', other === button);
+      text.textContent = button.dataset.text;
+      image.src = button.dataset.src;
+      image.alt = button.textContent;
+      await image.decode().catch(() => {});
+      if (turn !== wanted) return;
+      while (plate.children.length > 1) plate.firstChild.remove();
+      plate.append(image);
+    });
+  }
+  // The other pictures are one click away, so fetch them when the pointer arrives.
+  stage.addEventListener('pointerenter', () => {
+    for (const button of buttons) new Image().src = button.dataset.src;
+  }, {once: true});
+}
+for (const slide of document.querySelectorAll('.slider input')) {
+  slide.addEventListener('input', () => slide.parentElement.style.setProperty('--at', slide.value + '%'));
+}
+for (const video of document.querySelectorAll('video')) {
+  video.addEventListener('play', () => {
+    for (const other of document.querySelectorAll('video')) if (other !== video) other.pause();
+  });
+}
+const take = document.getElementById('take');
+for (const button of document.querySelectorAll('.chapters button')) {
+  button.addEventListener('click', () => {
+    const go = () => { take.currentTime = button.dataset.at; take.play(); };
+    if (take.readyState) go();
+    else { take.addEventListener('loadedmetadata', go, {once: true}); take.load(); }
+  });
+}
+for (const chart of document.querySelectorAll('.chart')) {
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.setAttribute('role', 'status');
+  chart.append(tip);
+  // Fills the tooltip from the data of a mark and puts it beside that mark.
+  const open = (mark, side) => {
+    const title = document.createElement('strong'), cells = mark.dataset.note.split('|');
+    title.textContent = mark.dataset.name;
+    tip.replaceChildren(title);
+    for (let i = 0; i < cells.length; i += 2) {
+      const line = document.createElement('div');
+      for (const text of [cells[i], cells[i + 1]]) {
+        const cell = document.createElement('span');
+        cell.textContent = text;
+        line.append(cell);
+      }
+      tip.append(line);
+    }
+    const box = mark.getBoundingClientRect(), frame = chart.getBoundingClientRect();
+    const room = frame.width - tip.offsetWidth - 8, x = box.left - frame.left;
+    const above = box.top - frame.top - tip.offsetHeight - 8;
+    tip.style.left = Math.max(8, Math.min(room, side ? (x > room - 24 ? x - tip.offsetWidth - 16 : x + 24)
+      : frame.width * .5)) + 'px';
+    tip.style.top = (side ? box.top - frame.top + 20 : above > 0 ? above : box.bottom - frame.top + 8) + 'px';
+    tip.style.visibility = 'visible';
+  };
+  const close = () => { tip.style.visibility = 'hidden'; };
+  for (const row of chart.querySelectorAll('.row')) {
+    row.addEventListener('pointerenter', () => open(row));
+    row.addEventListener('focus', () => open(row));
+    row.addEventListener('pointerleave', close);
+    row.addEventListener('blur', close);
+  }
+  for (const svg of chart.querySelectorAll('.line-chart')) {
+    const slots = [...svg.querySelectorAll('.slot')], cross = svg.querySelector('.cross'), dot = svg.querySelector('.at');
+    let here = slots.length - 1;
+    const show = index => {
+      here = Math.max(0, Math.min(slots.length - 1, index));
+      const slot = slots[here];
+      cross.setAttribute('x1', slot.dataset.x);
+      cross.setAttribute('x2', slot.dataset.x);
+      dot.setAttribute('cx', slot.dataset.x);
+      dot.setAttribute('cy', slot.dataset.y);
+      for (const part of [cross, dot]) part.setAttribute('visibility', 'visible');
+      open(slot, true);
+    };
+    const hide = () => {
+      for (const part of [cross, dot]) part.setAttribute('visibility', 'hidden');
+      close();
+    };
+    slots.forEach((slot, index) => slot.addEventListener('pointerenter', () => show(index)));
+    svg.addEventListener('pointerleave', hide);
+    svg.addEventListener('focus', () => show(here));
+    svg.addEventListener('blur', hide);
+    svg.addEventListener('keydown', event => {
+      const step = {ArrowLeft: -1, ArrowRight: 1}[event.key];
+      if (step) { event.preventDefault(); show(here + step); }
+    });
+  }
+}
+</script>
+</html>

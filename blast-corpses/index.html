@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Blast Corpses</title>
+<meta name="description" content="An arcade demolition game. A nuclear carrier rolls and cannot stop, so everything on its road has to fall. Films and pictures from the game.">
+<meta property="og:title" content="Blast Corpses">
+<meta property="og:description" content="A nuclear carrier rolls and cannot stop. Break everything that stands on its road.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lyquid.github.io/blast-corpses/">
+<meta property="og:image" content="https://lyquid.github.io/blast-corpses/exchange.jpg">
+<meta property="og:image:alt" content="A tall block breaks apart in front of a wall of fire">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fda832' d='M16 0L30 8V24L16 32L2 24V8z'/%3E%3Cpath fill='%230a0906' d='M17.7 18.9L21 24.7A10 10 0 0 1 11 24.7L14.3 18.9A3.4 3.4 0 0 0 17.7 18.9zM12.6 16L6 16A10 10 0 0 1 11 7.3L14.3 13.1A3.4 3.4 0 0 0 12.6 16zM17.7 13.1L21 7.3A10 10 0 0 1 26 16L19.4 16A3.4 3.4 0 0 0 17.7 13.1z'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%230a0906'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Stencil;src:url(atlas/fonts/SairaStencilOne-Regular.ttf);font-display:swap}
+@font-face{font-family:Label;src:url(atlas/fonts/BarlowCondensed-Bold.ttf);font-weight:700;font-display:swap}
+:root{
+  --glass:#0b1519; --edge:#3c5f69; --hair:#1f333b; --bone:#efe8d8; --quiet:#a4b2b7; --amber:#fda832; --beam:#8bdff6;
+  --side:clamp(1rem,4vw,4.5rem); --cut:22px;
+  --column:calc((100% - 1760px)/2 + var(--side));
+}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--quiet);font:17px/1.55 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2,h3{color:var(--bone);font-family:Stencil,Impact,sans-serif;font-weight:400;text-transform:uppercase}
+a{color:var(--beam)}
+img{display:block}
+:focus-visible{outline:2px solid var(--beam);outline-offset:3px}
+
+.hero{position:relative;isolation:isolate;min-height:min(100svh,62vw);display:flex;flex-direction:column;
+  justify-content:flex-end;padding:var(--side)}
+.hero img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:46% 30%}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#000 0,#000000d9 22%,#00000059 44%,#0000 66%)}
+.hero h1{font-size:min(11.7vw,17rem);line-height:.86;letter-spacing:.005em;white-space:nowrap;margin-left:-.03em}
+.motto{margin-top:1.4rem;max-width:52ch;color:var(--bone);font-size:clamp(1.1rem,1.7vw,1.5rem);line-height:1.35}
+.ways{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.ways a,.enter{display:inline-block;padding:.95rem 1.4rem;border:1px solid var(--edge);background:var(--glass);
+  color:var(--bone);font:700 1.15rem/1 Label,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.ways a:hover{border-color:var(--beam)}
+.ways .primary,.enter{border-color:var(--amber);background:var(--amber);color:#0a0906}
+.ways .primary:hover,.show:hover .enter{border-color:#ffc46e;background:#ffc46e}
+
+section{padding:clamp(3.5rem,8vw,8rem) var(--side) 0;max-width:1760px;margin:auto}
+h2{display:flex;align-items:center;gap:1.2rem;font-size:clamp(2.1rem,4.6vw,4rem);line-height:1;letter-spacing:.015em}
+h2::after{content:"";flex:1;height:1px;background:var(--edge)}
+h2+p{margin:1.1rem 0 2rem;max-width:66ch;font-size:1.06rem}
+
+.show{position:relative;display:block;margin-top:clamp(1.6rem,3vw,2.6rem);padding:1px;overflow:hidden;background:var(--edge);
+  color:inherit;text-decoration:none;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.show::before{content:"";position:absolute;z-index:2;top:0;left:0;width:20px;height:20px;border:solid var(--beam);
+  border-width:2px 0 0 2px}
+.show::after{content:"";position:absolute;z-index:2;top:0;right:0;width:var(--cut);height:var(--cut);
+  background:linear-gradient(to top right,#0000 calc(50% - 1px),var(--edge) calc(50% - 1px) calc(50% + 1px),#0000 calc(50% + 1px))}
+.show img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.show div{padding:1.5rem var(--side) 2rem;background:#000}
+.show h3{font-size:clamp(2.2rem,5vw,4.6rem);line-height:.95}
+.show p{max-width:44ch;margin:1.1rem 0 1.6rem}
+.show time{color:var(--amber);font:700 1.1rem/1 Label,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.show time+h3{margin-top:.7rem}
+
+.machines{display:grid;grid-template-columns:repeat(7,1fr);gap:1.6rem 1rem;list-style:none;font-size:.97rem}
+.machines span{position:relative;display:block;overflow:hidden;aspect-ratio:1;margin-bottom:.7rem}
+.machines img{position:absolute;left:-64%;top:-17%;width:256.4%;height:auto}
+.machines b{display:block;color:var(--bone);font:400 1.25rem/1.2 Stencil,Impact,sans-serif;text-transform:uppercase}
+
+footer{margin-top:clamp(4rem,9vw,8rem);padding:2.4rem max(var(--side),var(--column)) 3rem;
+  border-top:1px solid var(--hair)}
+footer p{max-width:96ch;margin:.5rem 0;font-size:.95rem}
+
+@media(min-width:900px){
+  .show div{position:absolute;inset:1px auto 1px 1px;width:46%;display:flex;flex-direction:column;justify-content:flex-end;
+    align-items:flex-start;padding:clamp(1.6rem,3.4vw,3.6rem);background:linear-gradient(90deg,#000c 0,#0000 100%)}
+  .show img{aspect-ratio:2/1;object-position:50% 40%}
+}
+@media(max-width:1100px){.machines{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){
+  .hero{min-height:min(94svh,190vw)}
+  .hero h1{font-size:20.5vw}
+  .hero h1 span{display:block}
+  .hero::before{background:linear-gradient(0deg,#000 0,#000000e6 32%,#00000059 58%,#0000 80%)}
+  .hero img{object-position:50% 0}
+  .machines{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+<header class="hero">
+<picture><source media="(max-width:700px)" srcset="exchange_tall.jpg">
+<img src="exchange.jpg" width="2560" height="1162" fetchpriority="high"
+ alt="A tall block with the sign Exchange breaks apart in front of a wall of fire"></picture>
+<h1>Blast <span>Corpses</span></h1>
+<p class="motto">A nuclear carrier rolls and cannot stop. Break everything that stands on its road.</p>
+<p class="ways"><a class="primary" href="atlas/">Operation Atlas</a><a href="atlas/#film">Watch the film</a></p>
+</header>
+
+<main>
+<section>
+<h2>Exhibitions</h2>
+<a class="show" href="atlas/">
+<img src="atlas/media/hero.jpg" width="2200" height="1238" alt="A large planet with brown land, dark seas and a glowing edge">
+<div><time datetime="2026-12">December 2026</time><h3>Operation Atlas</h3>
+<p>The campaign moves onto a planet. A film, a whole mission in one take, the old screens beside the new ones, and the
+measurements.</p><span class="enter">Enter</span></div>
+</a>
+</section>
+
+<section>
+<h2>Seven machines</h2>
+<p>One pushes walls until they give, one shoots them, and one comes in through the roof. The
+<a href="atlas/#arsenal">arsenal</a> shows what each of them can do.</p>
+<ul class="machines">
+<li><span><img src="atlas/media/machines_rigger.jpg" width="1600" height="900" loading="lazy" alt=""></span><b>Rigger</b>Heavy bulldozer</li>
+<li><span><img src="atlas/media/machines_fleet.jpg" width="1600" height="900" loading="lazy" alt=""></span><b>Fleet 05</b>Service truck</li>
+<li><span><img src="atlas/media/machines_hellspike.jpg" width="1600" height="900" loading="lazy" alt=""></span><b>Hellspike</b>Missile cycle</li>
+<li><span><img src="atlas/media/machines_gravewheel.jpg" width="1600" height="900" loading="lazy" alt=""></span><b>Gravewheel</b>Drift truck</li>
+<li><span><img src="atlas/media/machines_roofreaper.jpg" width="1600" height="900" loading="lazy" alt=""></span><b>Roofreaper</b>Rocket buggy</li>
+<li><span><img src="atlas/media/machines_ribcrusher.jpg" width="1600" height="900" loading="lazy" alt=""></span><b>Ribcrusher</b>Articulated ram</li>
+<li><span><img src="atlas/media/machines_godhammer.jpg" width="1600" height="900" loading="lazy" alt=""></span><b>Godhammer</b>Demolition titan</li>
+</ul>
+</section>
+</main>
+
+<footer>
+<p>Blast Corpses is an arcade demolition game in development. All pictures come from the game. It is an independent
+project, and neither NASA nor the owners of Blast Corps have a part in it or endorse it.</p>
+<p>The clouds of the planet are based on a satellite picture. We acknowledge the use of imagery provided by services
+from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
+Lettering: Saira Stencil One and Barlow Condensed, SIL Open Font License 1.1
+(<a href="atlas/fonts/SairaStencilOne-OFL.txt">licence</a>, <a href="atlas/fonts/BarlowCondensed-OFL.txt">licence</a>).
+Surfaces and skies of the levels: Poly Haven, CC0.</p>
+</footer>
+</html>
